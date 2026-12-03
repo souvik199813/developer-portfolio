@@ -1,3 +1,4 @@
+
 @use '../../../../styles/variables' as v;
 @use '../../../../styles/mixins' as m;
 
@@ -43,12 +44,12 @@
 }
 
 .theme-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex-shrink: 0;
 
-  font-size: 24px;
-  line-height: 1;
+  transition:
+    color v.$transition-normal,
+    transform v.$transition-normal;
 }
 
 .sun-icon {
@@ -57,4 +58,21 @@
 
 .moon-icon {
   color: var(--color-primary);
+}
+
+.theme-toggle:hover .theme-icon {
+  transform: rotate(15deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-icon {
+    transition: none;
+  }
+
+  .theme-toggle:hover,
+  .theme-toggle:active,
+  .theme-toggle:hover .theme-icon {
+    transform: none;
+  }
 }
