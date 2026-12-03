@@ -1,0 +1,25 @@
+<button
+  type="button"
+  class="theme-toggle"
+  (click)="toggleTheme()"
+  [attr.aria-label]="
+    themeService.isDarkMode()
+      ? 'Switch to light mode'
+      : 'Switch to dark mode'
+  "
+  [title]="
+    themeService.isDarkMode()
+      ? 'Switch to light mode'
+      : 'Switch to dark mode'
+  "
+>
+  @if (themeService.isDarkMode()) {
+    <span class="theme-icon sun-icon" aria-hidden="true">
+      ☀
+    </span>
+  } @else {
+    <span class="theme-icon moon-icon" aria-hidden="true">
+      ☾
+    </span>
+  }
+</button>
