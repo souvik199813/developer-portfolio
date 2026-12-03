@@ -1,0 +1,299 @@
+
+<footer class="footer">
+
+  <div class="container footer-container">
+
+    <!-- ====================================== -->
+    <!-- 1. Main Footer Content                 -->
+    <!-- ====================================== -->
+
+    <div class="footer-grid">
+
+      <!-- Portfolio Brand Section -->
+
+      <section
+        class="footer-brand-section"
+        aria-label="Portfolio information">
+
+        @if (profile(); as data) {
+
+          <a
+            routerLink="/"
+            class="footer-brand"
+            [attr.aria-label]="data.fullName + ' - Home'">
+
+            {{ data.initials }}<span>.</span>
+
+          </a>
+
+          <h3 class="footer-name">
+            {{ data.fullName }}
+          </h3>
+
+          <p class="footer-professional-title">
+            {{ data.professionalTitle }}
+          </p>
+
+          <p class="footer-description">
+            {{ data.description }}
+          </p>
+
+        }
+
+        <!-- Social Media Links -->
+
+        <div class="social-links">
+
+          @for (social of socialLinks(); track social.id) {
+
+            <a
+              class="social-link"
+              [href]="social.url"
+              [attr.aria-label]="social.label"
+              [attr.title]="social.label"
+              [attr.target]="social.external ? '_blank' : null"
+              [attr.rel]="social.external
+                ? 'noopener noreferrer'
+                : null">
+
+              @switch (social.id) {
+
+                @case ('github') {
+
+                  <svg
+                    lucideCode
+                    [size]="20"
+                    [strokeWidth]="2"
+                    aria-hidden="true">
+                  </svg>
+
+                }
+
+                @case ('email') {
+
+                  <svg
+                    lucideMail
+                    [size]="20"
+                    [strokeWidth]="2"
+                    aria-hidden="true">
+                  </svg>
+
+                }
+
+                @default {
+
+                  <svg
+                    lucideArrowUpRight
+                    [size]="20"
+                    [strokeWidth]="2"
+                    aria-hidden="true">
+                  </svg>
+
+                }
+
+              }
+
+            </a>
+
+          }
+
+        </div>
+
+      </section>
+
+
+      <!-- ====================================== -->
+      <!-- 2. Quick Navigation Links              -->
+      <!-- ====================================== -->
+
+      <nav
+        class="footer-navigation-section"
+        aria-label="Footer navigation">
+
+        <h3 class="footer-heading">
+          Quick Links
+        </h3>
+
+        <ul class="footer-navigation-list">
+
+          @for (item of quickLinks; track item.id) {
+
+            <li>
+
+              <a
+                class="footer-navigation-link"
+                [routerLink]="item.route">
+
+                {{ item.label }}
+
+              </a>
+
+            </li>
+
+          }
+
+        </ul>
+
+      </nav>
+
+
+      <!-- ====================================== -->
+      <!-- 3. Contact Information                 -->
+      <!-- ====================================== -->
+
+      <section
+        class="footer-contact-section"
+        aria-labelledby="footer-contact-heading">
+
+        <h3
+          id="footer-contact-heading"
+          class="footer-heading">
+
+          Get in Touch
+
+        </h3>
+
+        @if (profile(); as data) {
+
+          <div class="contact-information">
+
+            <!-- Location -->
+
+            <div class="contact-item">
+
+              <svg
+                lucideMapPin
+                [size]="20"
+                [strokeWidth]="2"
+                class="contact-icon"
+                aria-hidden="true">
+              </svg>
+
+              <span>
+                {{ data.location }}
+              </span>
+
+            </div>
+
+
+            <!-- Email Address -->
+
+            <a
+              class="contact-item contact-email"
+              [href]="'mailto:' + data.email">
+
+              <svg
+                lucideMail
+                [size]="20"
+                [strokeWidth]="2"
+                class="contact-icon"
+                aria-hidden="true">
+              </svg>
+
+              <span>
+                Email me
+              </span>
+
+            </a>
+
+          </div>
+
+        }
+
+
+        <!-- Contact Page Button -->
+
+        <a
+          class="footer-contact-button"
+          [routerLink]="contactRoute">
+
+          <span>Contact Me</span>
+
+          <svg
+            lucideArrowUpRight
+            [size]="18"
+            [strokeWidth]="2"
+            aria-hidden="true">
+          </svg>
+
+        </a>
+
+      </section>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- 4. Technology Stack                    -->
+    <!-- ====================================== -->
+
+    <section
+      class="footer-technology-section"
+      aria-labelledby="footer-technology-heading">
+
+      <h3
+        id="footer-technology-heading"
+        class="technology-heading">
+
+        Built With
+
+      </h3>
+
+      <ul class="technology-list">
+
+        @for (technology of technologyStack();
+          track technology) {
+
+          <li class="technology-badge">
+
+            {{ technology }}
+
+          </li>
+
+        }
+
+      </ul>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- 5. Copyright Section                   -->
+    <!-- ====================================== -->
+
+    <div class="footer-bottom">
+
+      @if (profile(); as data) {
+
+        <p class="copyright-text">
+
+          &copy; {{ currentYear }}
+          {{ data.fullName }}.
+          All rights reserved.
+
+        </p>
+
+      }
+
+      <p class="footer-credit">
+
+        <span>
+          Designed &amp; developed with
+        </span>
+
+        <svg
+          lucideHeart
+          [size]="16"
+          [strokeWidth]="2"
+          class="heart-icon"
+          aria-label="love"
+          role="img">
+        </svg>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>

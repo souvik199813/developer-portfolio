@@ -1,0 +1,60 @@
+<header class="navbar" (keydown.escape)="onEscapeKey($event)">
+  <div class="container navbar-container">
+    <a class="navbar-brand" routerLink="/" aria-label="Souvik Dutta - Home" (click)="closeAllMenus()">
+      <span class="brand-logo">SD<span>.</span></span>
+    </a>
+
+    <nav class="desktop-navigation" aria-label="Primary navigation">
+      @for (item of primaryNavigation; track item.id) {
+        <a class="nav-link" [routerLink]="item.route" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }" ariaCurrentWhenActive="page"
+          (click)="closeAllMenus()">{{ item.label }}</a>
+      }
+      <div class="more-menu" routerLinkActive="more-route-active" #moreRoute="routerLinkActive">
+        <button #moreMenuButton type="button" class="nav-link more-menu-button"
+          [class.active]="moreRoute.isActive" [class.menu-open]="isMoreMenuOpen()"
+          [attr.aria-expanded]="isMoreMenuOpen()" aria-controls="more-navigation"
+          (click)="toggleMoreMenu()">
+          <span>More</span>
+          <svg lucideChevronDown [size]="16" [strokeWidth]="2" class="dropdown-icon" aria-hidden="true"></svg>
+        </button>
+        <div id="more-navigation" class="dropdown-menu" [hidden]="!isMoreMenuOpen()">
+          @for (item of secondaryNavigation; track item.id) {
+            <a class="dropdown-link" [routerLink]="item.route" routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: item.exact }" ariaCurrentWhenActive="page"
+              (click)="closeAllMenus()">{{ item.label }}</a>
+          }
+        </div>
+      </div>
+    </nav>
+
+    <div class="navbar-actions">
+      <app-theme-toggle />
+      @for (item of actionNavigation; track item.id) {
+        <a class="contact-button" [routerLink]="item.route" routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.exact }" ariaCurrentWhenActive="page"
+          (click)="closeAllMenus()">{{ item.label }}</a>
+      }
+      <button #mobileMenuButton type="button" class="mobile-menu-button"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        [attr.aria-label]="isMobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        aria-controls="mobile-navigation" (click)="toggleMobileMenu()">
+        @if (isMobileMenuOpen()) {
+          <svg lucideX [size]="24" [strokeWidth]="2" aria-hidden="true"></svg>
+        } @else {
+          <svg lucideMenu [size]="24" [strokeWidth]="2" aria-hidden="true"></svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" [hidden]="!isMobileMenuOpen()">
+    <div class="container mobile-navigation-container">
+      @for (item of navigationItems; track item.id) {
+        <a class="mobile-nav-link" [class.mobile-contact-link]="item.group === 'action'"
+          [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact }"
+          ariaCurrentWhenActive="page" (click)="closeAllMenus()">{{ item.label }}</a>
+      }
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,501 @@
+
+// ==========================================
+// 1. Global SCSS Imports
+// ==========================================
+
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+
+// ==========================================
+// 2. Component Host
+// ==========================================
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+
+// ==========================================
+// 3. Footer Container
+// ==========================================
+
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+
+  transition:
+    background-color v.$transition-normal,
+    border-color v.$transition-normal;
+}
+
+.footer-container {
+  padding-top: 64px;
+  padding-bottom: 24px;
+}
+
+
+// ==========================================
+// 4. Main Footer Grid
+// ==========================================
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 48px;
+
+  padding-bottom: 40px;
+}
+
+
+// ==========================================
+// 5. Portfolio Brand
+// ==========================================
+
+.footer-brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-brand {
+  @include m.gradient-text;
+
+  display: inline-block;
+
+  font-family: v.$font-heading;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+
+  letter-spacing: -1.5px;
+
+  margin-bottom: 20px;
+
+  border-radius: v.$radius-sm;
+
+  span {
+    color: var(--color-secondary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.footer-name {
+  color: var(--text-primary);
+
+  font-size: 1.25rem;
+  font-weight: 600;
+
+  margin-bottom: 6px;
+}
+
+.footer-professional-title {
+  color: var(--color-accent);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  margin-bottom: 16px;
+}
+
+.footer-description {
+  max-width: 340px;
+
+  color: var(--text-muted);
+
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+
+// ==========================================
+// 6. Social Media Links
+// ==========================================
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: v.$spacing-sm;
+
+  margin-top: 24px;
+}
+
+.social-link {
+  @include m.flex-center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+
+  border: 1px solid var(--border-color);
+  border-radius: v.$radius-md;
+
+  transition:
+    color v.$transition-fast,
+    background-color v.$transition-fast,
+    border-color v.$transition-fast,
+    transform v.$transition-fast;
+
+  &:hover {
+    color: var(--color-primary);
+    background: var(--bg-primary);
+    border-color: var(--color-primary);
+
+    transform: translateY(-3px);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 7. Section Headings
+// ==========================================
+
+.footer-heading {
+  color: var(--text-primary);
+
+  font-family: v.$font-heading;
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  margin-bottom: 24px;
+}
+
+
+// ==========================================
+// 8. Quick Navigation
+// ==========================================
+
+.footer-navigation-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.footer-navigation-link {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 36px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+
+  border-radius: v.$radius-sm;
+
+  transition:
+    color v.$transition-fast,
+    transform v.$transition-fast;
+
+  &:hover {
+    color: var(--color-primary);
+
+    transform: translateX(4px);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 9. Contact Information
+// ==========================================
+
+.contact-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: v.$spacing-md;
+
+  margin-bottom: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.contact-icon {
+  flex-shrink: 0;
+
+  color: var(--color-primary);
+
+  margin-top: 2px;
+}
+
+.contact-email {
+  min-height: 36px;
+
+  border-radius: v.$radius-sm;
+
+  transition: color v.$transition-fast;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 10. Contact Button
+// ==========================================
+
+.footer-contact-button {
+  @include m.flex-center;
+
+  gap: v.$spacing-sm;
+
+  width: fit-content;
+  min-height: 44px;
+
+  padding: 10px 20px;
+
+  color: var(--color-primary);
+
+  border: 1px solid var(--color-primary);
+  border-radius: v.$radius-md;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    background-color v.$transition-fast,
+    color v.$transition-fast,
+    transform v.$transition-fast;
+
+  &:hover {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 11. Technology Stack Section
+// ==========================================
+
+.footer-technology-section {
+  padding: 24px 0;
+
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.technology-heading {
+  color: var(--text-muted);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  margin-bottom: 16px;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: v.$spacing-sm;
+}
+
+.technology-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 14px;
+
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+
+  border: 1px solid var(--border-color);
+  border-radius: v.$radius-full;
+
+  font-family: v.$font-code;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+
+// ==========================================
+// 12. Copyright Section
+// ==========================================
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: v.$spacing-md;
+
+  padding-top: 24px;
+}
+
+.copyright-text,
+.footer-credit {
+  color: var(--text-muted);
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.heart-icon {
+  color: #ef4444;
+
+  flex-shrink: 0;
+}
+
+
+// ==========================================
+// 13. Tablet Responsive Design
+// ==========================================
+
+@media (max-width: 1023px) {
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 32px;
+  }
+
+  .footer-brand-section {
+    grid-column: 1 / -1;
+  }
+
+  .footer-description {
+    max-width: 480px;
+  }
+
+}
+
+
+// ==========================================
+// 14. Mobile Responsive Design
+// ==========================================
+
+@media (max-width: 767px) {
+
+  .footer-container {
+    padding-top: 40px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 32px;
+
+    padding-bottom: 32px;
+  }
+
+  .footer-brand-section {
+    grid-column: auto;
+  }
+
+  .footer-heading {
+    margin-bottom: 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 12px;
+  }
+
+}
+
+
+// ==========================================
+// 15. Small Mobile Devices
+// ==========================================
+
+@media (max-width: 480px) {
+
+  .footer-brand {
+    font-size: 2rem;
+  }
+
+  .footer-contact-button {
+    width: 100%;
+  }
+
+  .technology-badge {
+    font-size: 0.7rem;
+
+    padding: 6px 10px;
+  }
+
+}
+
+
+// ==========================================
+// 16. Reduced Motion Accessibility
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer,
+  .social-link,
+  .footer-navigation-link,
+  .contact-email,
+  .footer-contact-button {
+    transition: none;
+  }
+
+  .social-link:hover,
+  .footer-navigation-link:hover,
+  .footer-contact-button:hover {
+    transform: none;
+  }
+
+}

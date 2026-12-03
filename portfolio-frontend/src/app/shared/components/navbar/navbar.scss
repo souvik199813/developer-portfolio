@@ -1,0 +1,585 @@
+
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+
+// ==========================================
+// 1. Component Host
+// ==========================================
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: v.$z-index-navbar;
+}
+
+
+// ==========================================
+// 2. Navbar Container
+// ==========================================
+
+.navbar {
+  width: 100%;
+
+  background: var(--glass-background);
+
+  border-bottom: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    background-color v.$transition-normal,
+    border-color v.$transition-normal;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: v.$navbar-height;
+
+  gap: v.$spacing-lg;
+}
+
+
+// ==========================================
+// 3. Portfolio Brand
+// ==========================================
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: v.$radius-sm;
+
+  transition: transform v.$transition-fast;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.brand-logo {
+  @include m.gradient-text;
+
+  font-family: v.$font-heading;
+
+  font-size: 2rem;
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: -1.5px;
+
+  span {
+    color: var(--color-secondary);
+  }
+}
+
+
+// ==========================================
+// 4. Desktop Navigation
+// ==========================================
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: v.$spacing-sm;
+}
+
+.nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 8px 12px;
+
+  color: var(--text-secondary);
+
+  background: transparent;
+
+  border: none;
+  border-radius: v.$radius-sm;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    color v.$transition-fast,
+    background-color v.$transition-fast;
+
+  &:hover {
+    color: var(--color-primary);
+    background: var(--bg-tertiary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+
+  &.active {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  &::after {
+    content: '';
+
+    position: absolute;
+
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+
+    height: 2px;
+
+    background: var(--gradient-primary);
+
+    border-radius: v.$radius-full;
+
+    transform: scaleX(0);
+
+    transition: transform v.$transition-normal;
+  }
+
+  &.active::after,
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+
+// ==========================================
+// 5. More Dropdown
+// ==========================================
+
+.more-menu {
+  position: relative;
+}
+
+.more-menu-button {
+  gap: 6px;
+
+  &.menu-open {
+    color: var(--color-primary);
+    background: var(--bg-tertiary);
+  }
+}
+
+.dropdown-icon {
+  flex-shrink: 0;
+
+  transition: transform v.$transition-normal;
+}
+
+.menu-open .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 220px;
+
+  padding: v.$spacing-sm;
+
+  gap: 4px;
+
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border-color);
+  border-radius: v.$radius-lg;
+
+  box-shadow: var(--shadow-lg);
+
+  animation: dropdown-enter 180ms ease-out;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  color: var(--text-secondary);
+
+  border-radius: v.$radius-md;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  transition:
+    color v.$transition-fast,
+    background-color v.$transition-fast;
+
+  &:hover,
+  &.active {
+    color: var(--color-primary);
+    background: var(--bg-tertiary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 6. Navbar Actions
+// ==========================================
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: v.$spacing-md;
+}
+
+
+// ==========================================
+// 7. Contact Button
+// ==========================================
+
+.contact-button {
+  @include m.flex-center;
+
+  min-height: 44px;
+
+  padding: 10px 20px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+  border-radius: v.$radius-md;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    background-color v.$transition-fast,
+    transform v.$transition-fast,
+    box-shadow v.$transition-normal;
+
+  &:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-md);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.active {
+    border-color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 8. Mobile Menu Button
+// ==========================================
+
+.mobile-menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  background: var(--bg-secondary);
+
+  color: var(--text-primary);
+
+  border: 1px solid var(--border-color);
+  border-radius: v.$radius-md;
+
+  cursor: pointer;
+
+  transition:
+    color v.$transition-fast,
+    background-color v.$transition-fast,
+    border-color v.$transition-fast;
+
+  &:hover {
+    color: var(--color-primary);
+
+    background: var(--bg-tertiary);
+
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+
+// ==========================================
+// 9. Mobile Navigation
+// ==========================================
+
+.mobile-navigation {
+  display: none;
+
+  background: var(--bg-secondary);
+
+  border-top: 1px solid var(--border-color);
+
+  max-height: calc(100dvh - #{v.$navbar-height});
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  animation: dropdown-enter 180ms ease-out;
+}
+
+.mobile-navigation-container {
+  display: flex;
+  flex-direction: column;
+
+  gap: v.$spacing-xs;
+
+  padding-top: v.$spacing-md;
+  padding-bottom: v.$spacing-lg;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+
+  min-height: 44px;
+
+  padding: 12px 16px;
+
+  color: var(--text-secondary);
+
+  border: 1px solid transparent;
+  border-radius: v.$radius-md;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition:
+    color v.$transition-fast,
+    background-color v.$transition-fast,
+    border-color v.$transition-fast;
+
+  &:hover,
+  &.active {
+    color: var(--color-primary);
+
+    background: var(--bg-tertiary);
+
+    border-color: var(--glass-border);
+  }
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}
+
+.mobile-contact-link {
+  justify-content: center;
+
+  margin-top: v.$spacing-sm;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  &:hover,
+  &.active {
+    background: #1d4ed8;
+
+    color: #ffffff;
+
+    border-color: var(--color-accent);
+  }
+}
+
+
+// ==========================================
+// 10. Dropdown Animation
+// ==========================================
+
+@keyframes dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+// ==========================================
+// 11. Responsive Tablet and Mobile
+// ==========================================
+
+@media (max-width: 1023px) {
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: v.$spacing-sm;
+  }
+
+  .contact-button {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .mobile-navigation {
+    display: block;
+  }
+}
+
+
+// ==========================================
+// 12. Small Mobile Screens
+// ==========================================
+
+@media (max-width: 480px) {
+
+  .navbar-container {
+    gap: v.$spacing-sm;
+  }
+
+  .brand-logo {
+    font-size: 1.75rem;
+  }
+
+  .navbar-actions {
+    gap: v.$spacing-xs;
+  }
+}
+
+
+// ==========================================
+// 13. Hidden Attribute Protection
+// ==========================================
+
+.dropdown-menu[hidden],
+.mobile-navigation[hidden] {
+  display: none;
+}
+
+
+// ==========================================
+// 14. Reduced Motion Accessibility
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navbar,
+  .navbar-brand,
+  .nav-link,
+  .nav-link::after,
+  .dropdown-icon,
+  .dropdown-menu,
+  .dropdown-link,
+  .contact-button,
+  .mobile-menu-button,
+  .mobile-navigation,
+  .mobile-nav-link {
+    animation: none;
+    transition: none;
+  }
+
+  .navbar-brand:hover,
+  .contact-button:hover,
+  .contact-button:active {
+    transform: none;
+  }
+}
+// Append to the END of existing navbar.scss. Keep existing layout and responsive rules.
+.navbar {
+  .nav-link.active,
+  .more-menu.more-route-active > .more-menu-button,
+  .dropdown-link.active,
+  .mobile-nav-link.active:not(.mobile-contact-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+  }
+
+  .contact-button,
+  .mobile-contact-link {
+    background: #1d4ed8;
+    color: #ffffff;
+    &:hover, &:focus-visible, &.active {
+      background: #1e40af;
+      color: #ffffff;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+
+  .dropdown-menu[hidden],
+  .mobile-navigation[hidden] {
+    display: none !important;
+  }
+}
+

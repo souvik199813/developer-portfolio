@@ -1,0 +1,153 @@
+
+<section class="container section home-section">
+
+  <!-- ====================================
+       1. Hero Section
+       ==================================== -->
+
+  @if (profile(); as data) {
+
+    <div class="hero-content animate-fade-in-up">
+
+      <p class="hero-greeting">
+
+        Hello, I'm
+
+      </p>
+
+      <h1 class="hero-name gradient-text">
+
+        {{ data.fullName }}
+
+      </h1>
+
+      <h2 class="hero-title">
+
+        {{ data.professionalTitle }}
+
+      </h2>
+
+      <p class="hero-description">
+
+        {{ data.description }}
+
+      </p>
+
+    </div>
+
+  }
+
+
+  <!-- ====================================
+       2. Core Technology Highlights
+       ==================================== -->
+
+  <section
+    class="technology-section"
+    aria-labelledby="technology-heading">
+
+    <h2
+      id="technology-heading"
+      class="technology-heading">
+
+      Core Technologies
+
+    </h2>
+
+    <div class="grid-3 technology-grid">
+
+
+      <!-- Java -->
+
+      <article class="glass-card technology-card">
+
+        <div class="technology-icon">
+
+          <svg
+            lucideCoffee
+            [size]="28"
+            [strokeWidth]="1.75"
+            aria-hidden="true">
+          </svg>
+
+        </div>
+
+        <h3 class="technology-title">
+
+          Java 17
+
+        </h3>
+
+        <p class="technology-description">
+
+          Core Java Development
+
+        </p>
+
+      </article>
+
+
+      <!-- Spring Boot -->
+
+      <article class="glass-card technology-card">
+
+        <div class="technology-icon">
+
+          <svg
+            lucideServer
+            [size]="28"
+            [strokeWidth]="1.75"
+            aria-hidden="true">
+          </svg>
+
+        </div>
+
+        <h3 class="technology-title">
+
+          Spring Boot
+
+        </h3>
+
+        <p class="technology-description">
+
+          Backend and REST API Development
+
+        </p>
+
+      </article>
+
+
+      <!-- Angular -->
+
+      <article class="glass-card technology-card">
+
+        <div class="technology-icon">
+
+          <svg
+            lucideCodeXml
+            [size]="28"
+            [strokeWidth]="1.75"
+            aria-hidden="true">
+          </svg>
+
+        </div>
+
+        <h3 class="technology-title">
+
+          Angular
+
+        </h3>
+
+        <p class="technology-description">
+
+          Frontend Application Development
+
+        </p>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</section>

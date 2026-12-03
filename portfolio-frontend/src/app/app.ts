@@ -1,14 +1,19 @@
-import { Component, signal } from '@angular/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component
+} from '@angular/core';
+
 import { RouterOutlet } from '@angular/router';
 
-import { ThemeToggle } from './shared/components/theme-toggle/theme-toggle';
-
 @Component({
-  imports: [RouterOutlet, ThemeToggle],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [RouterOutlet],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App {
-  protected readonly title = signal('portfolio-frontend');
+
 }

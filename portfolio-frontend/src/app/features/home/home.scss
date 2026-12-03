@@ -1,0 +1,271 @@
+
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+
+// ==========================================
+// 1. Component Host
+// ==========================================
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+
+// ==========================================
+// 2. Home Section
+// ==========================================
+
+.home-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+
+// ==========================================
+// 3. Hero Content
+// ==========================================
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-greeting {
+  margin-bottom: 12px;
+
+  color: var(--text-secondary);
+
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.hero-name {
+  margin-bottom: 16px;
+
+  font-weight: 700;
+
+  letter-spacing: -1.5px;
+}
+
+.hero-title {
+  color: var(--color-accent);
+
+  font-size: clamp(1.25rem, 3vw, 2rem);
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+.hero-description {
+  max-width: 700px;
+
+  margin-top: 20px;
+
+  color: var(--text-secondary);
+
+  font-size: 1.05rem;
+
+  line-height: 1.8;
+}
+
+
+// ==========================================
+// 4. Technology Section
+// ==========================================
+
+.technology-section {
+  margin-top: 56px;
+}
+
+.technology-heading {
+  margin-bottom: v.$spacing-lg;
+
+  color: var(--text-primary);
+
+  font-size: 1.5rem;
+
+  font-weight: 600;
+}
+
+.technology-grid {
+  gap: v.$spacing-lg;
+}
+
+
+// ==========================================
+// 5. Technology Cards
+// ==========================================
+
+.technology-card {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+
+  padding: v.$spacing-lg;
+
+  transition:
+    transform v.$transition-normal,
+    border-color v.$transition-normal,
+    box-shadow v.$transition-normal;
+
+  &:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--color-primary);
+
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+
+// ==========================================
+// 6. Technology Icons
+// ==========================================
+
+.technology-icon {
+  @include m.flex-center;
+
+  width: 56px;
+  height: 56px;
+
+  margin-bottom: v.$spacing-md;
+
+  background: var(--bg-tertiary);
+
+  color: var(--color-primary);
+
+  border: 1px solid var(--border-color);
+
+  border-radius: v.$radius-md;
+}
+
+
+// ==========================================
+// 7. Technology Card Typography
+// ==========================================
+
+.technology-title {
+  margin-bottom: v.$spacing-sm;
+
+  color: var(--color-accent);
+
+  font-size: 1.25rem;
+
+  font-weight: 600;
+}
+
+.technology-description {
+  color: var(--text-secondary);
+
+  font-size: 0.95rem;
+
+  line-height: 1.7;
+}
+
+
+// ==========================================
+// 8. Tablet Responsiveness
+// ==========================================
+
+@media (max-width: 1023px) {
+
+  .home-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .technology-section {
+    margin-top: 48px;
+  }
+
+}
+
+
+// ==========================================
+// 9. Mobile Responsiveness
+// ==========================================
+
+@media (max-width: 767px) {
+
+  .home-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .hero-greeting {
+    font-size: 1rem;
+  }
+
+  .hero-name {
+    letter-spacing: -0.75px;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .technology-section {
+    margin-top: 40px;
+  }
+
+  .technology-heading {
+    font-size: 1.25rem;
+  }
+
+  .technology-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: v.$spacing-md;
+  }
+
+}
+
+
+// ==========================================
+// 10. Small Mobile Screens
+// ==========================================
+
+@media (max-width: 480px) {
+
+  .home-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .technology-card {
+    padding: 20px;
+  }
+
+  .technology-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+}
+
+
+// ==========================================
+// 11. Reduced Motion Accessibility
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-content {
+    animation: none;
+  }
+
+  .technology-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+}
