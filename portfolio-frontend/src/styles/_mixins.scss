@@ -1,0 +1,109 @@
+@use 'variables' as v;
+
+// ==========================================
+// RESPONSIVE BREAKPOINTS
+// ==========================================
+
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: v.$breakpoint-md)
+    and (max-width: 1023px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: v.$breakpoint-lg) {
+    @content;
+  }
+}
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// ==========================================
+// FLEXBOX
+// ==========================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ==========================================
+// CONTAINER
+// ==========================================
+
+@mixin container {
+  width: 100%;
+  max-width: v.$container-max-width;
+  margin-inline: auto;
+  padding-inline: v.$spacing-lg;
+
+  @include mobile {
+    padding-inline: v.$spacing-md;
+  }
+}
+
+// ==========================================
+// GLASSMORPHISM
+// ==========================================
+
+@mixin glass-card {
+  background: var(--glass-background);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: v.$radius-lg;
+  box-shadow: var(--shadow-md);
+}
+
+// ==========================================
+// GRADIENT TEXT
+// ==========================================
+
+@mixin gradient-text {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+// ==========================================
+// TEXT TRUNCATION
+// ==========================================
+
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// ==========================================
+// KEYBOARD FOCUS
+// ==========================================
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}

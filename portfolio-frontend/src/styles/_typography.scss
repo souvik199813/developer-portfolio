@@ -1,0 +1,77 @@
+@use 'variables' as v;
+
+// ==========================================
+// GLOBAL TYPOGRAPHY
+// ==========================================
+
+body {
+  font-family: v.$font-primary;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: v.$font-heading;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+small {
+  font-size: 0.875rem;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: v.$font-code;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #ffffff;
+}

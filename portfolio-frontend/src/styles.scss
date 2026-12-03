@@ -1,1 +1,57 @@
 /* You can add global styles to this file, and also import other style files */
+// ==========================================
+// GLOBAL SCSS MODULES
+// ==========================================
+
+@use 'styles/variables' as v;
+@use 'styles/themes';
+@use 'styles/reset';
+@use 'styles/typography';
+@use 'styles/animations';
+@use 'styles/utilities';
+
+// ==========================================
+// GLOBAL APPLICATION STYLES
+// ==========================================
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition:
+    background-color v.$transition-normal,
+    color v.$transition-normal;
+}
+
+// ==========================================
+// CUSTOM SCROLLBAR
+// ==========================================
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: v.$radius-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
