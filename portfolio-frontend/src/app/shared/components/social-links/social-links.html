@@ -1,0 +1,1 @@
+<nav aria-label="Social profiles">@for (link of safeLinks(); track link.id) { <a [href]="link.url" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label }}</a> }</nav>

@@ -1,0 +1,3 @@
+:host { display: block; min-width: 0; }
+.line {height:1rem;background:var(--bg-tertiary);border-radius:6px;margin:.75rem 0;animation:pulse 1.5s infinite;} .line:last-child {width:70%;} @keyframes pulse {50% {opacity:.5;}} @media(prefers-reduced-motion:reduce){.line{animation:none;}}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
