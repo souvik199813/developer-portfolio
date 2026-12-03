@@ -1,0 +1,5 @@
+<div class="container page"><app-page-header title="Technical Skills" subtitle="Expertise" description="Professional technologies and hands-on learning areas." />
+  <div class="filter-bar"><div><label for="skill-search">Search skills</label><input #skillSearch id="skill-search" type="search" [value]="query()" (input)="query.set(skillSearch.value)" placeholder="Java, Angular, SQL…" /></div><div></div><app-button variant="outline" (pressed)="query.set('')">Clear</app-button></div>
+  <p class="muted" aria-live="polite">{{ filteredSkills().length }} skill groups</p>
+  @if (filteredSkills().length) { <div class="page-grid results">@for (skill of filteredSkills(); track skill.name) { <app-skill-card [skill]="skill" /> }</div> } @else { <app-empty-state title="No matching skills" message="Try a different technology." actionLabel="Clear search" (action)="query.set('')" /> }
+</div>

@@ -1,1 +1,9 @@
-<button [type]="type()" [class]="'btn '+variant()+' '+size()" [disabled]="disabled() || loading()" [attr.aria-busy]="loading()" (click)="pressed.emit()">@if (loading()) { <span>Loading…</span> } @else { <ng-content /> }</button>
+<button [type]="type()" [class]="'btn ' + variant() + ' ' + size()"
+  [disabled]="disabled() || loading()" [attr.aria-busy]="loading()" (click)="pressed.emit()">
+  @if (loading()) {
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Loading…</span>
+  } @else {
+    <ng-content />
+  }
+</button>

@@ -1,0 +1,2 @@
+@use '../portfolio-pages';
+.resume-actions {margin-bottom:1.5rem;} @media print { .resume-actions {display:none;} :host {color:#000;} .resume-page {padding:0;} }

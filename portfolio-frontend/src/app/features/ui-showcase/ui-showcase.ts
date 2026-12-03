@@ -12,7 +12,6 @@ import { LoadingSpinner } from '../../shared/components/loading-spinner/loading-
 import { SkeletonLoader } from '../../shared/components/skeleton-loader/skeleton-loader';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
-import { BackToTop } from '../../shared/components/back-to-top/back-to-top';
 import { SocialLinks } from '../../shared/components/social-links/social-links';
-@Component({selector:'app-ui-showcase',standalone:true,imports:[Button,SectionHeader,PageHeader,Card,Badge,SkillCard,ProjectCard,Timeline,StatCard,LoadingSpinner,SkeletonLoader,EmptyState,ErrorState,BackToTop,SocialLinks],templateUrl:'./ui-showcase.html',styleUrl:'./ui-showcase.scss',changeDetection:ChangeDetectionStrategy.OnPush})
+@Component({selector:'app-ui-showcase',standalone:true,imports:[Button,SectionHeader,PageHeader,Card,Badge,SkillCard,ProjectCard,Timeline,StatCard,LoadingSpinner,SkeletonLoader,EmptyState,ErrorState,SocialLinks],templateUrl:'./ui-showcase.html',styleUrl:'./ui-showcase.scss',changeDetection:ChangeDetectionStrategy.OnPush})
 export class UiShowcase { readonly clicks=signal(0); }

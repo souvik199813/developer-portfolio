@@ -1,0 +1,7 @@
+<div class="container page"><app-page-header title="About Me" subtitle="Profile" description="A closer look at my background and engineering approach." />
+  @if (profile(); as person) {
+    <div class="two-column content-grid"><app-card [elevated]="true"><div class="flow"><app-profile-monogram [initials]="person.initials" /><h2>{{ person.fullName }}</h2><p>{{ person.professionalTitle }}</p><p>{{ person.location }}</p><app-social-links [links]="links()" /></div></app-card>
+    <app-card><div class="flow"><h2>Professional summary</h2><p>{{ summary() }}</p><h3>Languages</h3><div class="tags">@for (language of languages(); track language) { <app-badge [label]="language" /> }</div><div class="actions"><a routerLink="/experience" class="action-link">Experience</a><a routerLink="/github" class="action-link secondary">GitHub</a></div></div></app-card></div>
+  }
+  <section class="page-section"><h2>Engineering approach</h2><div class="page-grid approach content-grid"><app-card><h3>Maintainable code</h3><p>Clear responsibilities, reusable components and testable services.</p></app-card><app-card><h3>Security</h3><p>Input validation, authentication and appropriate access controls.</p></app-card><app-card><h3>Performance</h3><p>Measure bottlenecks, optimize database queries and evaluate caching where appropriate.</p></app-card></div></section>
+</div>

@@ -1,1 +1,12 @@
-<ol>@for (item of items(); track item.id) { <li><p>{{ item.period }}</p><h3>{{ item.title }}</h3><p>{{ item.organization }}</p><p>{{ item.description }}</p></li> }</ol>
+<ol role="list">
+  @for (item of items(); track item.id) {
+    <li>
+      <p class="period">{{ item.period }}</p>
+      <div class="entry">
+        <h3>{{ item.title }}</h3>
+        <p class="organization">{{ item.organization }}</p>
+        <p>{{ item.description }}</p>
+      </div>
+    </li>
+  }
+</ol>

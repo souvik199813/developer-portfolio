@@ -1,0 +1,10 @@
+<div class="container page">
+  <app-page-header title="Certifications" subtitle="Continuous learning"
+    description="Courses and professional development." />
+
+  <div class="two-column content-grid">
+    @for (item of certifications(); track item.id) {
+      <app-content-card [title]="item.title" [label]="item.issuer" [detail]="item.date" />
+    }
+  </div>
+</div>

@@ -1,3 +1,18 @@
-:host { display: block; min-width: 0; }
-.card {padding: 1.25rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--glass-background); color: var(--text-primary); box-shadow: var(--shadow-sm); overflow-wrap: anywhere;} .elevated {box-shadow:var(--shadow-lg);}
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:host {
+  display: grid;
+  min-width: 0;
+}
+
+.card {
+  padding: clamp(1.125rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+
+.elevated {
+  box-shadow: var(--shadow-md);
+}

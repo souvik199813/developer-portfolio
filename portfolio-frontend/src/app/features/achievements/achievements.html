@@ -1,0 +1,10 @@
+<div class="container page">
+  <app-page-header title="Achievements" subtitle="Professional highlights"
+    description="Recognition for engineering contributions and application improvement." />
+
+  <div class="two-column content-grid">
+    @for (item of achievements(); track item.id) {
+      <app-content-card [title]="item.title" [description]="item.description" />
+    }
+  </div>
+</div>

@@ -1,0 +1,21 @@
+@media print {
+  :host {
+    display: block;
+    min-height: auto;
+    color: #111827;
+    background: #fff;
+    --bg-primary: #fff;
+    --bg-secondary: #fff;
+    --bg-tertiary: #f3f4f6;
+    --text-primary: #111827;
+    --text-secondary: #1f2937;
+    --text-muted: #374151;
+    --glass-background: #fff;
+    --border-color: #d1d5db;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+  app-navbar, app-footer, app-back-to-top, .skip-link { display: none !important; }
+  .public-content { width: 100%; }
+}

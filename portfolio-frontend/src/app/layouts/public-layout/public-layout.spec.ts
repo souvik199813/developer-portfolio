@@ -132,7 +132,8 @@ describe('PublicLayout', () => {
       'a',
       'app-navbar',
       'main',
-      'app-footer'
+      'app-footer',
+      'app-back-to-top'
     ]);
 
   });

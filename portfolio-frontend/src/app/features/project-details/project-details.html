@@ -1,0 +1,131 @@
+
+<div class="container page">
+
+  <!-- ====================================== -->
+  <!-- Back Navigation                        -->
+  <!-- ====================================== -->
+
+  <a routerLink="/projects" class="text-link">
+    ← All projects
+  </a>
+
+
+  <!-- ====================================== -->
+  <!-- Project Details                        -->
+  <!-- ====================================== -->
+
+  @if (project(); as item) {
+
+    <!-- Project Header -->
+
+    <div class="details-header">
+
+      <app-page-header
+        [title]="item.title"
+        [subtitle]="item.category"
+        [description]="item.description"
+      />
+
+    </div>
+
+
+    <!-- Project Content -->
+
+    <div class="two-column">
+
+      <!-- ================================== -->
+      <!-- Project Overview                   -->
+      <!-- ================================== -->
+
+      <app-card>
+
+        <div class="flow">
+
+          <h2>Project overview</h2>
+
+          <p>{{ item.overview }}</p>
+
+
+          <!-- Technology Stack -->
+
+          <h3>Technology stack</h3>
+
+          <div class="tags">
+
+            @for (tech of item.technologies; track tech) {
+
+              <app-badge [label]="tech" />
+
+            }
+
+          </div>
+
+        </div>
+
+      </app-card>
+
+
+      <!-- ================================== -->
+      <!-- Professional Contributions         -->
+      <!-- ================================== -->
+
+      <app-card>
+
+        <div class="flow">
+
+          <h2>My contributions</h2>
+
+          <ul class="list">
+
+            @for (
+              contribution of item.contributions;
+              track $index
+            ) {
+
+              <li>{{ contribution }}</li>
+
+            }
+
+          </ul>
+
+        </div>
+
+      </app-card>
+
+    </div>
+
+
+    <!-- ==================================== -->
+    <!-- Project Confidentiality Notice       -->
+    <!-- ==================================== -->
+
+    <p class="notice page-section">
+
+      Professional project summary.
+      Proprietary source code, private system
+      details and client data are not published here.
+
+    </p>
+
+  } @else {
+
+    <!-- ==================================== -->
+    <!-- Project Not Found                    -->
+    <!-- ==================================== -->
+
+    <div class="details-header">
+
+      <app-page-header
+        title="Project not found"
+        description="This project is not available in the portfolio."
+      />
+
+    </div>
+
+    <a routerLink="/projects" class="action-link">
+      Browse projects
+    </a>
+
+  }
+
+</div>

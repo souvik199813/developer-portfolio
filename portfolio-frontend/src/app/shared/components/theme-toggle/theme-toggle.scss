@@ -1,78 +1,16 @@
-
-@use '../../../../styles/variables' as v;
-@use '../../../../styles/mixins' as m;
+@use '../../../../styles/actions' as action;
 
 :host {
   display: inline-flex;
 }
 
 .theme-toggle {
-  @include m.flex-center;
-
+  @include action.base;
+  @include action.outline;
   width: 44px;
-  height: 44px;
   padding: 0;
-
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-
-  border: 1px solid var(--border-color);
-  border-radius: v.$radius-md;
-
-  cursor: pointer;
-
-  transition:
-    background-color v.$transition-normal,
-    border-color v.$transition-normal,
-    transform v.$transition-fast,
-    box-shadow v.$transition-normal;
-
-  &:hover {
-    background: var(--bg-tertiary);
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-
-  &:focus-visible {
-    @include m.focus-ring;
-  }
 }
 
 .theme-icon {
-  display: block;
-  flex-shrink: 0;
-
-  transition:
-    color v.$transition-normal,
-    transform v.$transition-normal;
-}
-
-.sun-icon {
-  color: #fbbf24;
-}
-
-.moon-icon {
-  color: var(--color-primary);
-}
-
-.theme-toggle:hover .theme-icon {
-  transform: rotate(15deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle,
-  .theme-icon {
-    transition: none;
-  }
-
-  .theme-toggle:hover,
-  .theme-toggle:active,
-  .theme-toggle:hover .theme-icon {
-    transform: none;
-  }
+  color: var(--color-accent);
 }

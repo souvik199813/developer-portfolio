@@ -1,0 +1,10 @@
+<div class="container page">
+  <app-page-header title="Education" subtitle="Academic background"
+    description="My foundation in computer science and engineering." />
+
+  <div class="two-column content-grid">
+    @for (item of education(); track item.id) {
+      <app-content-card [title]="item.qualification" [label]="item.period" [description]="item.institution" [detail]="item.location" />
+    }
+  </div>
+</div>

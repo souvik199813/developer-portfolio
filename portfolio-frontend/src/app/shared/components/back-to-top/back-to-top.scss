@@ -1,3 +1,16 @@
-:host { display: block; min-width: 0; }
-:host {position:fixed;bottom:1.5rem;right:1.5rem;z-index:190;} button {display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#1d4ed8;color:white;}
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+@use '../../../../styles/actions' as action;
+
+:host {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 190;
+}
+
+button {
+  @include action.base;
+  @include action.primary;
+  width: 44px;
+  padding: 0;
+  box-shadow: var(--shadow-md);
+}

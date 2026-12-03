@@ -1,0 +1,30 @@
+@use '../../styles/actions' as action;
+
+:host { display:block; min-width:0; }
+.page { padding-block: clamp(2rem, 5vw, 5rem); }
+.page-section { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; align-items:start; }
+.two-column { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; }
+.content-grid { align-items:stretch; }
+.stack { display:grid; gap:1rem; min-width:0; }
+.actions,.tags { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; }
+.action-link { @include action.base; @include action.primary; }
+.action-link.secondary { @include action.outline; }
+.text-link { color:var(--text-primary); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+.eyebrow { color:var(--text-muted); font-size:.875rem; letter-spacing:.08em; font-weight:600; text-transform:uppercase; }
+.muted { color:var(--text-muted); }
+.flow > * + * { margin-top:1rem; }
+.list { list-style:disc; padding-inline-start:1.4rem; color:var(--text-secondary); }
+.list li + li { margin-top:.5rem; }
+.lead { font-size:clamp(1rem,1.8vw,1.2rem); max-width:70ch; }
+.notice { padding:1rem; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:10px; }
+label { font-weight:600; display:block; }
+input,select,textarea { width:100%; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-secondary); color:var(--text-primary); padding:.75rem; min-height:44px; font:inherit; }
+textarea { resize:vertical; }
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible { outline:3px solid var(--color-accent); outline-offset:3px; }
+.error-text { color:var(--color-error); font-size:.875rem; }
+.filter-bar { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto; gap:1rem; align-items:end; margin-bottom:1.5rem; }
+.filter-bar label { margin-bottom:.4rem; }
+pre { overflow:auto; max-width:100%; padding:1rem; border-radius:10px; background:var(--bg-tertiary); color:var(--text-primary); white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:1023px) { .page-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:767px) { .page-grid,.two-column,.filter-bar {grid-template-columns:1fr;} .page {padding-block:2rem 3rem;} }

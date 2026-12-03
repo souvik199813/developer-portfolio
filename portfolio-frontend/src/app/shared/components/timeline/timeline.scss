@@ -1,3 +1,48 @@
-:host { display: block; min-width: 0; }
-ol {list-style:none;padding-left:1rem;border-left:2px solid var(--border-color);} li {position:relative;padding:0 0 1.5rem 1rem;} li::before {content:"";position:absolute;left:-1.4rem;top:.5rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--color-primary);}
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:host {
+  display: block;
+  min-width: 0;
+}
+
+ol {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+}
+
+.period {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.entry {
+  display: grid;
+  gap: 0.4rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--border-color);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+}
+
+.organization {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}

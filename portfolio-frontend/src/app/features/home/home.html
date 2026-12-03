@@ -1,153 +1,35 @@
-
-<section class="container section home-section">
-
-  <!-- ====================================
-       1. Hero Section
-       ==================================== -->
-
-  @if (profile(); as data) {
-
-    <div class="hero-content animate-fade-in-up">
-
-      <p class="hero-greeting">
-
-        Hello, I'm
-
-      </p>
-
-      <h1 class="hero-name gradient-text">
-
-        {{ data.fullName }}
-
-      </h1>
-
-      <h2 class="hero-title">
-
-        {{ data.professionalTitle }}
-
-      </h2>
-
-      <p class="hero-description">
-
-        {{ data.description }}
-
-      </p>
-
-    </div>
-
+<div class="container page home-section">
+  @if (profile(); as person) {
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy flow">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1 id="hero-heading" class="hero-name">{{ person.fullName }}</h1>
+        <h2 class="hero-title">{{ person.professionalTitle }}</h2>
+        <p class="hero-description lead">{{ person.description }}</p>
+        <p>{{ summary() }}</p>
+        <p class="muted">{{ person.location }}</p>
+        <div class="actions">
+          <a routerLink="/projects" class="action-link">Explore Projects</a>
+          <a routerLink="/resume" class="action-link secondary">View Resume</a>
+        </div>
+        <app-social-links [links]="socialLinks()" />
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <app-profile-monogram [initials]="person.initials" />
+      </div>
+    </section>
   }
-
-
-  <!-- ====================================
-       2. Core Technology Highlights
-       ==================================== -->
-
-  <section
-    class="technology-section"
-    aria-labelledby="technology-heading">
-
-    <h2
-      id="technology-heading"
-      class="technology-heading">
-
-      Core Technologies
-
-    </h2>
-
-    <div class="grid-3 technology-grid">
-
-
-      <!-- Java -->
-
-      <article class="glass-card technology-card">
-
-        <div class="technology-icon">
-
-          <svg
-            lucideCoffee
-            [size]="28"
-            [strokeWidth]="1.75"
-            aria-hidden="true">
-          </svg>
-
-        </div>
-
-        <h3 class="technology-title">
-
-          Java 17
-
-        </h3>
-
-        <p class="technology-description">
-
-          Core Java Development
-
-        </p>
-
-      </article>
-
-
-      <!-- Spring Boot -->
-
-      <article class="glass-card technology-card">
-
-        <div class="technology-icon">
-
-          <svg
-            lucideServer
-            [size]="28"
-            [strokeWidth]="1.75"
-            aria-hidden="true">
-          </svg>
-
-        </div>
-
-        <h3 class="technology-title">
-
-          Spring Boot
-
-        </h3>
-
-        <p class="technology-description">
-
-          Backend and REST API Development
-
-        </p>
-
-      </article>
-
-
-      <!-- Angular -->
-
-      <article class="glass-card technology-card">
-
-        <div class="technology-icon">
-
-          <svg
-            lucideCodeXml
-            [size]="28"
-            [strokeWidth]="1.75"
-            aria-hidden="true">
-          </svg>
-
-        </div>
-
-        <h3 class="technology-title">
-
-          Angular
-
-        </h3>
-
-        <p class="technology-description">
-
-          Frontend Application Development
-
-        </p>
-
-      </article>
-
-    </div>
-
+  <section class="page-section" aria-label="Professional highlights">
+    <div class="page-grid"><app-stat-card value="3+" label="Years of experience" /><app-stat-card [value]="featuredProjects().length" label="Featured projects" /><app-stat-card value="Full Stack" label="Development focus" /></div>
   </section>
-
-</section>
+  <section class="page-section">
+    <app-section-header subtitle="Expertise" title="Technical expertise" description="Technologies for secure and maintainable applications." />
+    <div class="page-grid">@for (skill of skills().slice(0,3); track skill.name) { <app-skill-card [skill]="skill" /> }</div>
+    <div class="actions section-actions"><a routerLink="/skills" class="text-link">Explore all skills</a></div>
+  </section>
+  <section class="page-section">
+    <app-section-header subtitle="Portfolio" title="Featured projects" description="Selected enterprise applications and professional contributions." />
+    <div class="page-grid content-grid">@for (project of featuredProjects(); track project.id) { <app-project-card [project]="project" [detailsLink]="'/projects/' + project.id" /> }</div>
+  </section>
+  <section class="page-section"><app-card [elevated]="true"><div class="cta flow"><h2>Let's work together</h2><p>Explore my experience or get in touch about professional opportunities.</p><div class="actions"><a routerLink="/contact" class="action-link">Get in Touch</a><a routerLink="/github" class="action-link secondary">GitHub</a></div></div></app-card></section>
+</div>

@@ -1,0 +1,15 @@
+<app-card>
+  <article>
+    @if (label(); as text) {
+      <app-badge [label]="text" />
+    }
+    <h2>{{ title() }}</h2>
+    @if (description(); as text) {
+      <p>{{ text }}</p>
+    }
+    @if (detail(); as text) {
+      <p class="detail">{{ text }}</p>
+    }
+    <ng-content />
+  </article>
+</app-card>

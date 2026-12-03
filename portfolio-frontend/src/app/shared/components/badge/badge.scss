@@ -1,3 +1,23 @@
-:host { display: block; min-width: 0; }
-:host {display:inline-block;} .badge {display:inline-block;padding:.25rem .65rem;border-radius:999px;background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border-color);font-size:.875rem;} .success {border-color:var(--color-success);} .warning {border-color:var(--color-warning);} .error {border-color:var(--color-error);}
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+@use '../../../../styles/variables' as v;
+
+:host {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.badge {
+  --badge-accent: var(--color-accent);
+
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--badge-accent) 35%, var(--border-color));
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--badge-accent) 9%, var(--bg-secondary));
+  color: var(--text-primary);
+  font: 500 0.75rem/1.5 v.$font-code;
+  overflow-wrap: anywhere;
+}
+
+.success { --badge-accent: var(--color-success); }
+.warning { --badge-accent: var(--color-warning); }
+.error { --badge-accent: var(--color-error); }

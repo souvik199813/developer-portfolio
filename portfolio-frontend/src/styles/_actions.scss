@@ -1,0 +1,40 @@
+@mixin base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-family: inherit;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@mixin primary {
+  background: var(--color-accent);
+  color: var(--primary-action-text);
+
+  &:hover:not(:disabled) {
+    background: var(--primary-action-hover);
+  }
+}
+
+@mixin outline {
+  border-color: var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--bg-tertiary);
+  }
+}

@@ -1,3 +1,35 @@
-:host { display: block; min-width: 0; }
-article {padding: 1.25rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--glass-background); color: var(--text-primary); box-shadow: var(--shadow-sm); overflow-wrap: anywhere;} .tags {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:host {
+  display: grid;
+  min-width: 0;
+}
+
+article {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--bg-secondary);
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  letter-spacing: -0.025em;
+}
+
+.category {
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.45rem;
+}

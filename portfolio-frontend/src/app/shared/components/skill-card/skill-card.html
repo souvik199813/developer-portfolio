@@ -1,1 +1,9 @@
-<article><h3>{{ skill().name }}</h3><p>{{ skill().category }}</p><div class="tags">@for (tech of skill().technologies; track $index) { <app-badge [label]="tech" /> }</div></article>
+<article>
+  <p class="category">{{ skill().category }}</p>
+  <h3>{{ skill().name }}</h3>
+  <div class="tags">
+    @for (tech of skill().technologies; track $index) {
+      <app-badge [label]="tech" />
+    }
+  </div>
+</article>
