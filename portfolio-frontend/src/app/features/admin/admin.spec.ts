@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
-import { AdminSession } from './admin-session';
+import { AdminSession } from '../../core/services/admin-session';
 import { AdminStore } from './admin-store';
 import { adminEntry as productionEntry } from './admin-entry.production';
 

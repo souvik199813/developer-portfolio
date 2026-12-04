@@ -2,12 +2,13 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import type { AdminEditor } from './admin-editor';
 import { contentModules, Module } from './admin-schema';
-import { AdminSession, authGuard, guestGuard } from './admin-session';
+import { authGuard, guestGuard } from '../../core/guards/admin-auth.guard';
+import { AdminSession } from '../../core/services/admin-session';
 
 const editor = () => import('./admin-editor').then(module => module.AdminEditor);
 const list = () => import('./admin-records').then(module => module.AdminRecords);
 const overview = () => import('./admin-overview').then(module => module.AdminOverview);
-const auth = () => import('./admin-auth').then(module => module.AdminAuth);
+const auth = () => import('../auth/admin-auth').then(module => module.AdminAuth);
 const canLeave = (component: AdminEditor) => !inject(AdminSession).active() || component.canLeave();
 const noIndex = { robots: 'noindex, nofollow' };
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
-import { AdminSession } from '../../features/admin/admin-session';
+import { AdminSession } from '../../core/services/admin-session';
 import { contentModules } from '../../features/admin/admin-schema';
 
 @Component({

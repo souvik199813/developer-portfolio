@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AdminSession } from './admin-session';
-import { AdminStore } from './admin-store';
+import { AdminSession } from '../../core/services/admin-session';
+import { AdminStore } from '../admin/admin-store';
 
 @Component({
   selector: 'app-admin-auth',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './admin-auth.html',
-  styles: [`@use './admin-ui' as ui; @include ui.controls;
+  styles: [`@use '../admin/admin-ui' as ui; @include ui.controls;
     .auth { max-width: 32rem; margin: clamp(1rem, 7vw, 5rem) auto; }
     :host { display: block; padding: 1rem; }`],
   changeDetection: ChangeDetectionStrategy.OnPush

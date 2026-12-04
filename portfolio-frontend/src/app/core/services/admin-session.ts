@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
-import { AdminStore } from './admin-store';
+import { Router } from '@angular/router';
+import { AdminStore } from '../../features/admin/admin-store';
 
 const key = 'portfolio-admin-demo-session';
 
@@ -40,9 +40,3 @@ export class AdminSession {
     this.timer = setTimeout(() => this.logout(), remaining);
   }
 }
-
-export const authGuard: CanActivateFn = () =>
-  inject(AdminSession).active() || inject(Router).createUrlTree(['/admin/login']);
-
-export const guestGuard: CanActivateFn = () =>
-  !inject(AdminSession).active() || inject(Router).createUrlTree(['/admin/dashboard']);
