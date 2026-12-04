@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
-import { AdminSession } from './admin-session';
-import { contentModules } from './admin-schema';
+import { AdminSession } from '../../features/admin/admin-session';
+import { contentModules } from '../../features/admin/admin-schema';
 
 @Component({
   selector: 'app-admin-layout',

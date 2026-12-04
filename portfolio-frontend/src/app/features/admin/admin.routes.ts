@@ -30,7 +30,7 @@ export const adminRoutes: Routes = [
   { path: 'reset-password', title: 'Reset password', data: { ...noIndex, mode: 'reset' }, canActivate: [guestGuard], loadComponent: auth },
   {
     path: '', canActivate: [authGuard], canActivateChild: [authGuard], data: noIndex,
-    loadComponent: () => import('./admin-layout').then(module => module.AdminLayout),
+    loadComponent: () => import('../../layouts/admin-layout/admin-layout').then(module => module.AdminLayout),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', title: 'Portfolio Admin', data: { ...noIndex, view: 'dashboard' }, loadComponent: overview },

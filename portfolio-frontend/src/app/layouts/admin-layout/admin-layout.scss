@@ -1,4 +1,4 @@
-@use './admin-ui' as ui;
+@use '../../features/admin/admin-ui' as ui;
 
 @include ui.controls;
 
