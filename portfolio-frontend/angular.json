@@ -58,7 +58,13 @@
                   "maximumError": "12kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/features/admin/admin-entry.ts",
+                  "with": "src/app/features/admin/admin-entry.production.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,

@@ -1,0 +1,22 @@
+<div class="admin-shell">
+  <header class="topbar">
+    <a routerLink="/admin/dashboard" class="brand"><span aria-hidden="true">SD</span> Portfolio Admin</a>
+    <div class="actions"><a routerLink="/">View portfolio</a><app-theme-toggle /><button type="button" (click)="session.logout()">Sign out</button></div>
+  </header>
+  <aside>
+    <nav aria-label="Admin navigation">
+      @for (group of groups; track group.title) {
+        <section>
+          <h2>{{ group.title }}</h2>
+          @for (link of group.links; track link[0]) {
+            <a [routerLink]="['/admin', link[0]]" routerLinkActive="active" ariaCurrentWhenActive="page">{{ link[1] }}</a>
+          }
+        </section>
+      }
+    </nav>
+  </aside>
+  <main id="admin-content">
+    <p class="demo">Development demo · Changes apply to this session.</p>
+    <router-outlet />
+  </main>
+</div>

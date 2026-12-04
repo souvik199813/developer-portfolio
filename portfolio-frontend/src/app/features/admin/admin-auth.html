@@ -1,0 +1,26 @@
+<main class="auth panel stack">
+  <h1>{{ heading }}</h1>
+  <p>Development simulation. Use a fictional email and password.</p>
+  <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (mode === 'login' || mode === 'forgot') {
+      <label>Email address <input type="email" formControlName="email" autocomplete="off" required /></label>
+    }
+    @if (mode !== 'forgot') {
+      <label>Password <input [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="off" required /></label>
+      <div><button type="button" (click)="showPassword.set(!showPassword())" [attr.aria-pressed]="showPassword()">Show password</button></div>
+    }
+    @if (mode === 'reset' || mode === 'change') {
+      <label>Confirm password <input [type]="showPassword() ? 'text' : 'password'" formControlName="confirm" autocomplete="off" required /></label>
+    }
+    @if (mode === 'login') {
+      <label class="check"><input type="checkbox" formControlName="remember" /> Remember me</label>
+      <a class="text-link" routerLink="/admin/forgot-password">Forgot password?</a>
+    }
+    @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+    <button class="primary" type="submit" [disabled]="busy()">{{ busy() ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Submit' }}</button>
+  </form>
+  <p role="status">{{ feedback() }}</p>
+  @if (mode === 'forgot' && feedback()) { <a class="text-link" routerLink="/admin/reset-password">Open demo reset form</a> }
+  @if (mode !== 'login' && mode !== 'change') { <a class="text-link" routerLink="/admin/login">Back to sign in</a> }
+  <a class="text-link" routerLink="/">Back to portfolio</a>
+</main>

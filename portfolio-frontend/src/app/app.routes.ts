@@ -1,6 +1,7 @@
 import { inject, isDevMode } from '@angular/core';
 import { Routes, ResolveFn } from '@angular/router';
 import { map } from 'rxjs';
+import { adminEntry } from './features/admin/admin-entry';
 import { PortfolioContentService } from './core/services/portfolio-content';
 
 const projectTitle: ResolveFn<string> = route => inject(PortfolioContentService).getProject(route.paramMap.get('id') ?? '').pipe(map(item => `${item?.title ?? 'Project not found'} | Souvik Dutta`));
@@ -8,6 +9,7 @@ const projectRobots: ResolveFn<string> = route => inject(PortfolioContentService
 const articleTitle: ResolveFn<string> = route => inject(PortfolioContentService).getArticle(route.paramMap.get('id') ?? '').pipe(map(item => `${item?.title ?? 'Article not found'} | Souvik Dutta`));
 
 export const routes: Routes = [
+  ...adminEntry,
   {
     path: '',
     loadComponent: () => import('./layouts/public-layout/public-layout').then(m => m.PublicLayout),

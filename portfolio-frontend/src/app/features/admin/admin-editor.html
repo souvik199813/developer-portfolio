@@ -1,0 +1,112 @@
+<div class="stack editor">
+  <nav aria-label="Breadcrumb" class="actions">
+    <a class="text-link" routerLink="/admin/dashboard">Dashboard</a><span aria-hidden="true">/</span>
+    <a class="text-link" [routerLink]="['/admin', module]">{{ heading }}</a>
+  </nav>
+  @if (missing) {
+    <h1>Record not found</h1><a class="text-link" [routerLink]="['/admin', module]">Return to {{ heading }}</a>
+  } @else if (module === 'messages') {
+    @if (current(); as message) {
+      <h1>{{ message.title }}</h1>
+      <div><app-admin-status [status]="message.status" /></div>
+      <section class="panel stack">
+        <p>{{ message.values['sender'] }} · {{ message.values['email'] }}</p>
+        <p>{{ string(message.values['received'] || message.updated) | date:'medium' }}</p>
+        <p class="preview-text">{{ message.values['description'] }}</p>
+        <div class="actions">
+          <a class="button primary" [href]="'mailto:' + message.values['email']">Reply by email</a>
+          <button type="button" (click)="updateMessage('replied')">Mark replied</button>
+          <button type="button" (click)="updateMessage('new')">Mark unread</button>
+          <button type="button" (click)="updateMessage('archived')">Archive</button>
+          <button type="button" (click)="removeMessage()">Delete</button>
+        </div>
+      </section>
+    }
+  } @else {
+    <h1>{{ singleton ? heading : current() ? 'Edit ' + current()?.title : 'New record · ' + heading }}</h1>
+    @if (current(); as record) {
+      <div class="actions"><app-admin-status [status]="record.status" /><p>Updated {{ record.updated | date:'medium' }}</p>
+        @if (record.published) { <p>First published {{ record.published | date:'mediumDate' }}</p> }
+      </div>
+    }
+    @if (module === 'settings') {
+      <nav class="actions" aria-label="Settings groups">
+        @for (group of settings; track group) { <button type="button" [attr.aria-pressed]="tab() === group" (click)="tab.set(group)">{{ group }}</button> }
+      </nav>
+      @if (tab() === 'Security') { <a class="text-link" routerLink="/admin/change-password">Change password</a> }
+      @if (tab() === 'Backup') { <div><button type="button" (click)="backup()">Export demo records</button></div> }
+    }
+    <form [formGroup]="form" class="panel stack" (ngSubmit)="save()" novalidate>
+      @if (module !== 'settings' || tab() === 'General') {
+        <label>{{ titleLabel() }} <input id="record-title" formControlName="title" maxlength="300" required /></label>
+      }
+      @for (field of visibleFields(); track field.key) {
+        @if (field.type === 'file') {
+          <section>
+            <app-admin-upload [label]="field.label" [kind]="fileKind(field)" (picked)="setFile(field.key, $event)" />
+            @if (module !== 'media' && libraryFiles(field).length) {
+              <label>Choose {{ field.label.toLowerCase() }} from media library
+                <select [formControlName]="mediaKey(field.key)">
+                  <option value="">Use a local file</option>
+                  @for (asset of libraryFiles(field); track asset.id) { <option [value]="asset.id">{{ asset.title }}</option> }
+                </select>
+              </label>
+            }
+            @if (fileValue(field.key); as file) {
+              <div class="file-preview actions">
+                @if (file.startsWith('data:image')) { <img [src]="file" [alt]="string(form.controls['alt']?.value || field.label + ' preview')" /> }
+                <a class="button" [href]="file" [download]="string(form.controls['title'].value) + (file.startsWith('data:application/pdf') ? '.pdf' : '')">Download file</a>
+                @if (module === 'media') { <button type="button" (click)="copyFile(field.key)">Copy media URL</button> }
+                <button type="button" (click)="clearFile(field.key)">Remove file</button>
+              </div>
+            }
+          </section>
+        } @else if (field.type === 'checkbox') {
+          <label class="check"><input type="checkbox" [formControlName]="field.key" /> {{ field.label }}</label>
+        } @else if (field.choices; as options) {
+          <label>{{ field.label }} <select [formControlName]="field.key"><option value="">Select an option</option>
+            @for (option of options; track option) { <option>{{ option }}</option> }
+          </select></label>
+        } @else if (field.type === 'textarea') {
+          <label>{{ field.label }} <textarea [id]="'record-' + field.key" [formControlName]="field.key" [required]="!!field.required"
+            [rows]="field.key === 'markdown' ? 15 : 4" maxlength="30000"></textarea></label>
+          @if (field.key === 'markdown') { <p>Markdown supports headings, lists and fenced code blocks. Estimated reading time {{ readingTime(string(form.controls[field.key].value)) }} min.</p> }
+        } @else {
+          <label>{{ field.label }} <input [id]="'record-' + field.key" [type]="field.type || 'text'" [formControlName]="field.key" [required]="!!field.required" /></label>
+        }
+        @if (form.controls[field.key].invalid && form.controls[field.key].touched) { <p class="error">Check {{ field.label.toLowerCase() }}.</p> }
+      }
+      @if (module === 'experience') {
+        @if (experienceDuration(form.getRawValue()); as duration) { <p>Duration {{ duration }}</p> }
+      }
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <div class="actions">
+        @if (singleton) { <button class="primary" type="submit">Save changes</button> }
+        @else {
+          <button type="button" (click)="save('draft')">Save draft</button>
+          <button class="primary" type="button" (click)="save('published')">{{ module === 'resume' ? 'Set active' : 'Publish' }}</button>
+        }
+        <button type="button" (click)="preview.set(preview() ? null : form.getRawValue())">{{ preview() ? 'Close preview' : 'Preview' }}</button>
+        <button type="button" (click)="reset()">Reset changes</button>
+        <a class="button" [routerLink]="singleton ? ['/admin/dashboard'] : ['/admin', module]">Cancel</a>
+      </div>
+    </form>
+    @if (preview(); as values) {
+      <section class="panel stack record-preview" aria-label="Content preview">
+        <h2>{{ values['title'] || 'Untitled' }}</h2>
+        @if (module === 'blog') {
+          <p>{{ values['summary'] }}</p>
+          <app-admin-markdown [source]="string(values['markdown'])" />
+        } @else {
+          @for (field of visibleFields(); track field.key) {
+            @if (values[field.key] && field.type !== 'file') {
+              <p class="preview-text"><strong>{{ field.label }}</strong> {{ values[field.key] === true ? 'Yes' : values[field.key] }}</p>
+            }
+          }
+        }
+      </section>
+    }
+  }
+  <p role="status">{{ feedback() }}</p>
+  <app-admin-confirm />
+</div>

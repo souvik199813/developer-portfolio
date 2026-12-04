@@ -1,0 +1,70 @@
+<div class="stack">
+  @switch (view) {
+    @case ('dashboard') {
+      <h1>Dashboard overview</h1>
+      <div class="actions">
+        <a class="button primary" routerLink="/admin/projects/new">Add project</a>
+        <a class="button" routerLink="/admin/blog/new">New article</a>
+        <a class="button" routerLink="/admin/profile">Edit profile</a>
+        <a class="button" routerLink="/admin/resume/new">Upload CV</a>
+      </div>
+      <div class="grid">@for (stat of dashboard(); track stat[0]) { <app-stat-card [label]="stat[0]" [value]="stat[1]" /> }</div>
+      <div class="grid">
+        <section class="panel stack"><h2>Profile completion</h2><p>{{ 8 - missing().length }} of 8 sections complete</p>
+          @if (missing().length) { <p>Missing {{ missing().join(', ') }}</p> }
+        </section>
+        <section class="panel stack"><h2>Website traffic</h2><p>{{ totals()[0][1] }} sample visitors over seven days</p><a class="text-link" routerLink="/admin/analytics">View demo analytics</a></section>
+        <section class="panel stack"><h2>System status</h2><p>Frontend demo active. Backend, database, and cache health checks are pending integration.</p></section>
+      </div>
+      <section class="panel stack"><h2>Recent activity</h2>
+        @for (event of store.activity().slice(0, 5); track event.id) { <p>{{ event.action }} · {{ event.record }} · {{ event.date | date:'short' }}</p> }
+        @empty { <p>No changes in this session.</p> }
+      </section>
+    }
+    @case ('analytics') {
+      <h1>Website analytics</h1><p>Sample statistics for demonstration.</p>
+      <div class="actions">
+        <label>Date range <select #period [value]="range()" (change)="range.set(period.value)">
+          <option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="custom">Custom</option>
+        </select></label>
+        @if (range() === 'custom') {
+          <label>From <input type="date" #from (input)="start.set(from.value)" /></label>
+          <label>To <input type="date" #to (input)="end.set(to.value)" /></label>
+        }
+        <button type="button" (click)="export()">Export report</button>
+      </div>
+      <div class="grid">@for (stat of totals(); track stat[0]) { <app-stat-card [label]="stat[0]" [value]="stat[1]" /> }</div>
+      <section class="panel stack"><h2>Daily visitors</h2>
+        <div class="bars">
+          @for (count of daily(); track $index) { <div class="bar"><small>{{ count }}</small><span [style.height.px]="count / 2"></span><small>Day {{ $index + 1 }}</small></div> }
+          @empty { <p>Select a valid date range.</p> }
+        </div>
+      </section>
+      <section class="panel stack"><h2>Popular pages · seven-day sample</h2>
+        @for (page of pages; track page[0]) { <p>{{ page[0] }} · {{ page[1] | number }} views</p> }
+      </section>
+      <div class="grid">
+        <section class="panel"><h2>Traffic sources</h2><p>Direct 45% · LinkedIn 25% · GitHub 18% · Search 12%</p></section>
+        <section class="panel"><h2>Devices and browsers</h2><p>Desktop 58% · Mobile 38% · Tablet 4%</p><p>Chrome 64% · Safari 21% · Other 15%</p></section>
+        <section class="panel"><h2>Geography</h2><p>India 58% · US 16% · Other 26%</p></section>
+      </div>
+    }
+    @case ('activity') {
+      <h1>Activity log</h1>
+      <div class="actions">
+        <label>Module <select #module (change)="logModule.set(module.value)"><option value="">All modules</option>@for (name of logModules(); track name) { <option>{{ name }}</option> }</select></label>
+        <label>From <input type="date" #from (input)="start.set(from.value)" /></label>
+        <label>To <input type="date" #to (input)="end.set(to.value)" /></label>
+        <button type="button" (click)="export()">Export logs</button>
+      </div>
+      <div class="panel table-wrap" tabindex="0" role="region" aria-label="Activity history">
+        <table><thead><tr><th>Action</th><th>Module</th><th>Record</th><th>Admin</th><th>Time</th><th>Status</th></tr></thead>
+        <tbody>@for (row of logs(); track row.id) {
+          <tr><td>{{ row.action }}</td><td>{{ row.module }}</td><td>{{ row.record }}</td><td>{{ row.actor }}</td><td>{{ row.date | date:'short' }}</td><td>{{ row.status }}</td></tr>
+        } @empty { <tr><td colspan="6">No activity matches the filters.</td></tr> }</tbody></table>
+      </div>
+    }
+    @case ('forbidden') { <h1>Access denied</h1><a class="text-link" routerLink="/admin/dashboard">Back to dashboard</a> }
+    @default { <h1>Admin page not found</h1><a class="text-link" routerLink="/admin/dashboard">Back to dashboard</a> }
+  }
+</div>

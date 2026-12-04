@@ -1,0 +1,80 @@
+<div class="stack">
+  <h1>{{ heading }}</h1>
+  <div class="actions">
+    @if (module !== 'messages') { <a class="button primary" routerLink="new">{{ module === 'resume' || module === 'media' ? 'Upload file' : 'Add record' }}</a> }
+    @if (module === 'messages') { <button type="button" (click)="exportMessages()">Export CSV</button> }
+    <button type="button" (click)="reset()">Reset demo data</button>
+  </div>
+  @if (module === 'projects' || module === 'blog') {
+    <p>{{ collection().length }} total · {{ published() }} published · {{ drafts() }} drafts</p>
+  }
+  <div class="panel actions filters">
+    <label>Search <input #search type="search" (input)="searchFor(search.value)" /></label>
+    <label>Status <select #statusFilter (change)="status.set(statusFilter.value); page.set(1)">
+      <option value="">All statuses</option>@for (option of statuses; track option) { <option [value]="option">{{ option }}</option> }
+    </select></label>
+    @if (categories().length) {
+      <label>Category <select #categoryFilter (change)="category.set(categoryFilter.value); page.set(1)">
+        <option value="">All categories</option>@for (option of categories(); track option) { <option>{{ option }}</option> }
+      </select></label>
+    }
+    <label>Sort <select #sortFilter (change)="sort.set(sortFilter.value); page.set(1)">
+      <option value="order">Display order</option><option value="title">Name A–Z</option><option value="title-desc">Name Z–A</option><option value="recent">Recently updated</option>
+    </select></label>
+  </div>
+  @if (selection().length) {
+    <div class="actions" aria-label="Bulk actions">
+      <span>{{ selection().length }} selected</span>
+      @if (module !== 'messages' && module !== 'resume') {
+        <button type="button" (click)="changeStatus(selection(), 'published')">Publish selected</button>
+      }
+      <button type="button" (click)="changeStatus(selection(), 'archived')">Archive selected</button>
+      <button type="button" (click)="remove(selection())">Delete selected</button>
+      <button type="button" (click)="selection.set([])">Clear selection</button>
+    </div>
+  }
+  <p role="status">{{ feedback() }}</p>
+  <div class="panel table-wrap" role="region" aria-label="Records" tabindex="0">
+    <table>
+      <thead><tr><th><input type="checkbox" aria-label="Select this page" [checked]="pageSelected()" (change)="selectPage($any($event.target).checked)" /></th>
+        <th scope="col">Name</th><th scope="col">Status</th><th scope="col">{{ module === 'messages' ? 'Received' : 'Updated' }}</th><th scope="col">Actions</th></tr></thead>
+      <tbody>
+        @for (row of visible(); track row.id) {
+          <tr>
+            <td><input type="checkbox" [attr.aria-label]="'Select ' + row.title" [checked]="selection().includes(row.id)" (change)="select([row.id], $any($event.target).checked)" /></td>
+            <td>
+              @if (module === 'messages') { <a class="text-link" [routerLink]="[row.id]">{{ row.title }}</a> }
+              @else { <a class="text-link" [routerLink]="[row.id, 'edit']">{{ row.title }}</a> }
+              @if (row.values['category']) { <p>{{ row.values['category'] }}</p> }
+              @if (module === 'messages') { <p>{{ row.values['sender'] }}</p> }
+              @if (module === 'certifications') { <p>{{ expiry(row) }}</p> }
+              @if (module === 'media') { <p>Used by {{ store.mediaUsage(row.id) }} records</p> }
+              @if (module === 'resume') { <p>Version {{ row.values['version'] }}</p> }
+            </td>
+            <td><app-admin-status [status]="row.status" /></td>
+            <td>{{ receivedDate(row) | date:'mediumDate' }}</td>
+            <td class="actions-cell"><div class="actions">
+              @if (module === 'messages') {
+                <button type="button" [attr.aria-pressed]="!!row.values['starred']" (click)="toggleStar(row)">Star</button>
+                <button type="button" (click)="changeStatus([row.id], row.status === 'new' ? 'read' : 'new')">{{ row.status === 'new' ? 'Mark read' : 'Mark unread' }}</button>
+                <button type="button" (click)="changeStatus([row.id], 'spam')">Spam</button>
+              } @else {
+                <a class="button" [routerLink]="[row.id, 'edit']">Edit</a>
+                @if (module !== 'resume' || row.status === 'published') {
+                  <button type="button" (click)="changeStatus([row.id], row.status === 'published' ? 'draft' : 'published')">{{ row.status === 'published' ? 'Unpublish' : 'Publish' }}</button>
+                }
+                @if (module === 'projects' || module === 'blog') {
+                  <button type="button" (click)="duplicate(row)">Duplicate</button>
+                }
+              }
+              @if (row.status !== 'archived') { <button type="button" (click)="changeStatus([row.id], 'archived')">Archive</button> }
+              <button type="button" (click)="remove([row.id])">Delete</button>
+            </div></td>
+          </tr>
+        } @empty { <tr><td colspan="5">No records match this view.</td></tr> }
+      </tbody>
+    </table>
+  </div>
+  <app-admin-pagination [page]="currentPage()" [count]="pageCount()" (change)="page.set($event)" />
+  <app-admin-confirm />
+</div>
