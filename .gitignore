@@ -103,3 +103,9 @@ Desktop.ini
 # ==========================================
 .vercel/
 .sonarlint/
+
+
+# Postman local workspace and variables
+/.postman/
+/postman/globals/
+/postman/environments/
