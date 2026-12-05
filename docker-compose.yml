@@ -1,0 +1,101 @@
+
+name: developer-portfolio
+
+services:
+
+  # ==========================================
+  # POSTGRESQL DATABASE
+  # ==========================================
+
+  postgres:
+    image: postgres:18
+    container_name: portfolio-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      TZ: UTC
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - portfolio-postgres-data:/var/lib/postgresql
+
+    networks:
+      - portfolio-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ==========================================
+  # REDIS CACHE
+  # ==========================================
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: portfolio-redis
+    restart: unless-stopped
+
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Required}
+
+    command:
+      - sh
+      - -c
+      - |
+        exec redis-server \
+          --requirepass "$$REDIS_PASSWORD" \
+          --appendonly yes \
+          --maxmemory 128mb \
+          --maxmemory-policy allkeys-lru
+
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+
+    volumes:
+      - portfolio-redis-data:/data
+
+    networks:
+      - portfolio-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+# ==========================================
+# PERSISTENT VOLUMES
+# ==========================================
+
+volumes:
+
+  portfolio-postgres-data:
+    name: portfolio-postgres-data
+    driver: local
+
+  portfolio-redis-data:
+    name: portfolio-redis-data
+    driver: local
+
+# ==========================================
+# DOCKER NETWORK
+# ==========================================
+
+networks:
+
+  portfolio-network:
+    name: portfolio-network
+    driver: bridge

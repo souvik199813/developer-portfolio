@@ -1,0 +1,87 @@
+
+# ==========================================
+# DEVELOPMENT ENVIRONMENT
+# ==========================================
+
+spring:
+
+  # ========================================
+  # POSTGRESQL DATABASE
+  # ========================================
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${POSTGRES_PORT:5432}/${POSTGRES_DB:portfolio_db}
+    username: ${POSTGRES_USER:portfolio_user}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: PortfolioDevPool
+      minimum-idle: 2
+      maximum-pool-size: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # ========================================
+  # REDIS
+  # ========================================
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${REDIS_PORT:6380}
+      password: ${REDIS_PASSWORD}
+      database: 0
+      timeout: 5s
+      connect-timeout: 5s
+
+      ssl:
+        enabled: false
+
+  # ========================================
+  # HIBERNATE
+  # ========================================
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+# ==========================================
+# LOCAL SERVER
+# ==========================================
+
+server:
+  address: 127.0.0.1
+
+# ==========================================
+# SWAGGER
+# ==========================================
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+# ==========================================
+# LOCAL HEALTH MONITORING
+# ==========================================
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+# ==========================================
+# DEVELOPMENT LOGGING
+# ==========================================
+
+logging:
+  level:
+    com.souvik.portfolio_backend: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.flywaydb: INFO
+    com.zaxxer.hikari: INFO

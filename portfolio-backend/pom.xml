@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- ========================================== -->
+	<!-- SPRING BOOT PARENT                         -->
+	<!-- ========================================== -->
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath />
+	</parent>
+
+	<!-- ========================================== -->
+	<!-- PROJECT INFORMATION                        -->
+	<!-- ========================================== -->
+
+	<groupId>com.souvik</groupId>
+	<artifactId>portfolio-backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
+
+	<name>portfolio-backend</name>
+	<description>
+		Professional Developer Portfolio and CMS Backend
+	</description>
+
+	<!-- ========================================== -->
+	<!-- PROJECT PROPERTIES                         -->
+	<!-- ========================================== -->
+
+	<properties>
+		<java.version>17</java.version>
+
+		<project.build.sourceEncoding>
+			UTF-8
+		</project.build.sourceEncoding>
+
+		<project.reporting.outputEncoding>
+			UTF-8
+		</project.reporting.outputEncoding>
+
+		<springdoc.version>3.2.1</springdoc.version>
+	</properties>
+
+	<dependencies>
+
+		<!-- ====================================== -->
+		<!-- 1. SPRING WEB MVC                      -->
+		<!-- REST API Development                   -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 2. TOMCAT                              -->
+		<!-- WAR Deployment                         -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-tomcat-runtime</artifactId>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 3. SPRING DATA JPA                     -->
+		<!-- Hibernate and Database Operations      -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 4. POSTGRESQL DRIVER                   -->
+		<!-- Database Connectivity                  -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 5. FLYWAY                              -->
+		<!-- Database Migration                     -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+
+		<!-- PostgreSQL-specific Flyway Support -->
+
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 6. SPRING SECURITY                     -->
+		<!-- Authentication and Authorization       -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 7. OAUTH2 RESOURCE SERVER              -->
+		<!-- JWT Token Validation                   -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 8. REDIS                               -->
+		<!-- Distributed Cache                      -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-redis</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 9. SPRING CACHE                        -->
+		<!-- Cacheable, CachePut and CacheEvict      -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-cache</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 10. VALIDATION                         -->
+		<!-- DTO and Request Validation             -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 11. LOMBOK                             -->
+		<!-- Reduce Boilerplate Code                -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 12. SPRING BOOT DEVTOOLS               -->
+		<!-- Local Development Support              -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 13. SPRING BOOT ACTUATOR               -->
+		<!-- Health Checks and Monitoring           -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 14. JAVA MAIL SENDER                   -->
+		<!-- Email and Password Recovery            -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 15. SWAGGER / OPENAPI                  -->
+		<!-- REST API Documentation                 -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 16. SPRING BOOT TEST                   -->
+		<!-- JUnit, Mockito and Spring Testing      -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 17. WEB MVC TESTING                    -->
+		<!-- MockMvc and Controller Tests           -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 18. SPRING SECURITY TESTING            -->
+		<!-- Security and Authorization Tests       -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 19. SPRING DATA JPA TESTING            -->
+		<!-- Repository Integration Tests           -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- ====================================== -->
+		<!-- 20. TESTCONTAINERS                     -->
+		<!-- Docker-based Integration Testing       -->
+		<!-- ====================================== -->
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-testcontainers</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Testcontainers PostgreSQL -->
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-postgresql</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Testcontainers JUnit Jupiter -->
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<!-- ========================================== -->
+	<!-- BUILD CONFIGURATION                        -->
+	<!-- ========================================== -->
+
+	<build>
+
+		<finalName>portfolio-backend</finalName>
+
+		<plugins>
+
+			<!-- Maven Compiler Plugin -->
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+
+				<configuration>
+					<release>${java.version}</release>
+					<parameters>true</parameters>
+				</configuration>
+			</plugin>
+
+			<!-- Spring Boot Maven Plugin -->
+
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+
+				<configuration>
+
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+
+				</configuration>
+
+			</plugin>
+
+		</plugins>
+
+	</build>
+
+</project>

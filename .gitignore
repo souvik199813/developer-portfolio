@@ -1,3 +1,4 @@
+
 # ==========================================
 # Angular and Node.js
 # ==========================================
@@ -6,6 +7,9 @@ dist/
 .angular/
 coverage/
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
 # ==========================================
 # Java and Maven
@@ -14,6 +18,7 @@ target/
 *.class
 *.jar
 *.war
+*.ear
 !.mvn/wrapper/maven-wrapper.jar
 
 # ==========================================
@@ -22,10 +27,19 @@ target/
 .env
 .env.*
 !.env.example
+
 *.pem
 *.key
 *.p12
 *.jks
+*.keystore
+
+# ==========================================
+# Spring Boot Local Configuration
+# ==========================================
+application-local.properties
+application-local.yml
+application-local.yaml
 
 # ==========================================
 # IDE and Editor Configuration
@@ -33,10 +47,35 @@ target/
 .idea/
 .vscode/
 .settings/
+.metadata/
+.sts4-cache/
 .classpath
 .project
 .factorypath
 *.iml
+
+# ==========================================
+# Docker Local Configuration
+# ==========================================
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# ==========================================
+# Database Backups and Exports
+# ==========================================
+backups/
+*.dump
+*.backup
+*.sql.gz
+*.sql.bak
+
+# ==========================================
+# Local File Storage
+# ==========================================
+/portfolio-backend/uploads/
+/portfolio-backend/storage/
 
 # ==========================================
 # Logs
@@ -57,3 +96,10 @@ Desktop.ini
 *.tmp
 *.swp
 *.bak
+*.temp
+
+# ==========================================
+# Deployment Configuration
+# ==========================================
+.vercel/
+.sonarlint/
