@@ -1,4 +1,3 @@
-
 # ==========================================
 # PORTFOLIO BACKEND
 # COMMON APPLICATION CONFIGURATION
@@ -15,10 +14,8 @@ spring:
 
   jpa:
     open-in-view: false
-
     hibernate:
       ddl-auto: validate
-
     properties:
       hibernate:
         jdbc:
@@ -36,12 +33,11 @@ spring:
     validate-on-migrate: true
 
   # ========================================
-  # REDIS CACHE
+  # SPRING REDIS CACHE MANAGER
   # ========================================
 
   cache:
     type: redis
-
     redis:
       time-to-live: 30m
       cache-null-values: false
@@ -70,6 +66,16 @@ spring:
       include-exception: false
 
 # ==========================================
+# CUSTOM PORTFOLIO CONFIGURATION
+# ==========================================
+
+portfolio:
+  cache:
+    snapshot:
+      enabled: true
+      ttl-seconds: 300
+
+# ==========================================
 # SERVER CONFIGURATION
 # ==========================================
 
@@ -82,7 +88,6 @@ server:
 # ==========================================
 
 management:
-
   endpoints:
     web:
       exposure:
@@ -95,10 +100,8 @@ management:
   health:
     db:
       enabled: true
-
     redis:
       enabled: true
-
     mail:
       enabled: false
 
@@ -107,9 +110,13 @@ management:
 # ==========================================
 
 logging:
-
   level:
     root: INFO
+
     com.souvik.portfolio_backend: INFO
+
+    com.souvik.portfolio_backend.service.PublicSnapshotCacheService: DEBUG
+
     org.hibernate.SQL: WARN
+
     org.springframework.security: INFO
