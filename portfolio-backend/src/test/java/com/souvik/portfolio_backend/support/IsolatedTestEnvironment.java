@@ -4,7 +4,9 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.security.SecureRandom;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Map;
 import java.util.UUID;
 
@@ -24,18 +26,26 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
     public static final String LABEL = "com.souvik.portfolio.approved-phase";
     private final PostgreSQLContainer postgres;
 
-    private IsolatedTestEnvironment() {
+    private IsolatedTestEnvironment(String phase) {
         String suffix = UUID.randomUUID().toString().replace("-", "");
         postgres = new PostgreSQLContainer(DockerImageName.parse(IMAGE))
-                .withDatabaseName("phase_11_21_2_" + suffix)
+                .withDatabaseName("phase_" + phase.replace('.', '_') + "_" + suffix)
                 .withUsername("test_" + suffix)
                 .withPassword(UUID.randomUUID().toString())
-                .withLabel(LABEL, "11.21.2")
+                .withLabel(LABEL, phase)
                 .withStartupTimeout(Duration.ofMinutes(2));
     }
 
     public static IsolatedTestEnvironment start() {
-        var environment = new IsolatedTestEnvironment();
+        return start("11.21.2");
+    }
+
+    public static IsolatedTestEnvironment startAuthentication() {
+        return start("11.21.3");
+    }
+
+    private static IsolatedTestEnvironment start(String phase) {
+        var environment = new IsolatedTestEnvironment(phase);
         try {
             environment.postgres.start();
             environment.jdbcUrl();
@@ -60,7 +70,7 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
                 || !("localhost".equals(address.getHost()) || "127.0.0.1".equals(address.getHost()))
                 || address.getPort() == 5432 || address.getPort() != postgres.getMappedPort(5432)
                 || !address.getPath().equals("/" + postgres.getDatabaseName())
-                || !address.getPath().startsWith("/phase_11_21_2_")) {
+                || !address.getPath().matches("/phase_11_21_[23]_[a-f0-9]{32}")) {
             throw new IllegalStateException("Expected a dynamically mapped, local PostgreSQL test database");
         }
         return url + (url.contains("?") ? "&" : "?") + "connectTimeout=5&socketTimeout=15";
@@ -93,8 +103,12 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
         var sources = environment.getPropertySources();
         sources.remove(StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME);
         sources.remove(StandardEnvironment.SYSTEM_PROPERTIES_PROPERTY_SOURCE_NAME);
+        byte[] signingKey = new byte[32];
+        new SecureRandom().nextBytes(signingKey);
+        String syntheticSecret = Base64.getEncoder().encodeToString(signingKey);
         sources.addFirst(new MapPropertySource("isolatedPostgres", Map.of(
                 "spring.config.location", "classpath:/application-test.yaml",
+                "PORTFOLIO_JWT_SECRET", syntheticSecret,
                 "isolated.postgres.url", url,
                 "isolated.postgres.username", postgres.getUsername(),
                 "isolated.postgres.password", postgres.getPassword(),
@@ -114,6 +128,7 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
                     || !postgres.getUsername().equals(effective.getProperty("spring.flyway.user"))
                     || !postgres.getPassword().equals(effective.getProperty("spring.datasource.password"))
                     || !postgres.getPassword().equals(effective.getProperty("spring.flyway.password"))
+                    || !syntheticSecret.equals(effective.getProperty("PORTFOLIO_JWT_SECRET"))
                     || !"true".equals(effective.getProperty("spring.flyway.clean-disabled"))
                     || !"validate".equals(effective.getProperty("spring.jpa.hibernate.ddl-auto"))
                     || !"false".equals(effective.getProperty("portfolio.email.enabled"))

@@ -26,7 +26,6 @@ spring:
     restart:
       enabled: false
 PORTFOLIO_ADMIN_BOOTSTRAP_ENABLED: false
-PORTFOLIO_JWT_SECRET: aXNvbGF0ZWQtcGhhc2UtMTEtMjEtMi1zeW50aGV0aWMtanN0LXNlY3JldA==
 portfolio:
   email:
     enabled: false

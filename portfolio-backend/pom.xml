@@ -370,6 +370,8 @@
 			<id>approved-11.21.2</id>
 			<properties>
 				<portfolio.build.directory>${project.basedir}/target/approved-11.21.2</portfolio.build.directory>
+				<approved.auth.unit>**/NoAuthenticationUnitSelected.java</approved.auth.unit>
+				<approved.auth.integration>**/NoAuthenticationIntegrationSelected.java</approved.auth.integration>
 				<skipTests>false</skipTests>
 			</properties>
 			<build>
@@ -384,6 +386,8 @@
 							<testInclude>com/souvik/portfolio_backend/integration/FlywayMigrationIT.java</testInclude>
 							<testInclude>com/souvik/portfolio_backend/repository/PostgresPersistenceIT.java</testInclude>
 							<testInclude>com/souvik/portfolio_backend/support/IsolatedTestEnvironment.java</testInclude>
+							<testInclude>${approved.auth.unit}</testInclude>
+							<testInclude>${approved.auth.integration}</testInclude>
 							</testIncludes>
 						</configuration>
 					</plugin>
@@ -395,6 +399,7 @@
 							<include>com/souvik/portfolio_backend/security/TokenSecretsTests.java</include>
 							<include>com/souvik/portfolio_backend/service/EmailTemplateTests.java</include>
 							<include>com/souvik/portfolio_backend/service/MediaFileValidationTests.java</include>
+							<include>${approved.auth.unit}</include>
 							</includes>
 							<excludes>
 							<exclude>com/souvik/portfolio_backend/PortfolioBackendApplicationTests.java</exclude>
@@ -410,6 +415,7 @@
 							<includes>
 							<include>com/souvik/portfolio_backend/integration/FlywayMigrationIT.java</include>
 							<include>com/souvik/portfolio_backend/repository/PostgresPersistenceIT.java</include>
+							<include>${approved.auth.integration}</include>
 							</includes>
 							<excludes>
 							<exclude>com/souvik/portfolio_backend/PortfolioBackendApplicationTests.java</exclude>
@@ -431,6 +437,14 @@
 					</plugin>
 				</plugins>
 			</build>
+		</profile>
+		<profile>
+			<id>approved-11.21.3</id>
+			<properties>
+				<portfolio.build.directory>${project.basedir}/target/approved-11.21.3</portfolio.build.directory>
+				<approved.auth.unit>com/souvik/portfolio_backend/security/JwtValidationUnitTest.java</approved.auth.unit>
+				<approved.auth.integration>com/souvik/portfolio_backend/security/AuthenticationIT.java</approved.auth.integration>
+			</properties>
 		</profile>
 	</profiles>
 

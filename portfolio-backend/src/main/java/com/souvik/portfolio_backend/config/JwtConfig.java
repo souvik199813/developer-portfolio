@@ -5,6 +5,8 @@ import com.souvik.portfolio_backend.repository.RefreshTokenRepository;
 import com.souvik.portfolio_backend.security.JwtService;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.Date;
+import java.util.Map;
 import java.util.UUID;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -33,6 +35,15 @@ public class JwtConfig {
     }
     @Bean public JwtDecoder jwtDecoder(SecretKey jwtKey, AdminUserRepository users, RefreshTokenRepository tokens) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtKey).macAlgorithm(MacAlgorithm.HS256).build();
+        var defaultClaims = MappedJwtClaimSetConverter.withDefaults(Map.of());
+        decoder.setClaimSetConverter(claims -> {
+            // Nimbus has verified the signature and parsed NumericDate into Date.
+            // Spring's default converter can infer iat from exp when iat is absent.
+            if (!(claims.get(JwtClaimNames.IAT) instanceof Date)) {
+                throw new BadJwtException("Invalid issued-at claim");
+            }
+            return defaultClaims.convert(claims);
+        });
         var defaults = JwtValidators.createDefaultWithIssuer(JwtService.ISSUER);
         decoder.setJwtValidator(jwt -> {
             var result = defaults.validate(jwt);
