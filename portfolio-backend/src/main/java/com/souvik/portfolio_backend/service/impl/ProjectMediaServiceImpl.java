@@ -17,7 +17,7 @@ public class ProjectMediaServiceImpl extends BaseContentService<ProjectMedia, Pr
     @Override protected void apply(ProjectMedia e, ProjectMediaRequest r) {
         if (e.getId() != null && !e.getProject().getId().equals(r.projectId())) throw new BadRequestException();
         e.setProject(support.reference(Project.class, r.projectId(), true));
-        e.setMediaAsset(support.reference(MediaAsset.class, r.mediaAssetId(), true));
+        e.setMediaAsset(support.media(r.mediaAssetId(), true, MediaType.IMAGE));
         e.setCaption(support.text(r.caption()));
         e.setDisplayOrder(r.displayOrder());
     }

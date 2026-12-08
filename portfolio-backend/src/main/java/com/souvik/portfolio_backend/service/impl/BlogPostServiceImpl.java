@@ -1,8 +1,8 @@
 package com.souvik.portfolio_backend.service.impl;
 
 import com.souvik.portfolio_backend.service.BaseContentService;
-import com.souvik.portfolio_backend.service.BlogPostService;
 import com.souvik.portfolio_backend.service.BusinessSupport;
+import com.souvik.portfolio_backend.service.BlogPostService;
 import com.souvik.portfolio_backend.model.*;
 import com.souvik.portfolio_backend.dto.*;
 import com.souvik.portfolio_backend.repository.BlogPostRepository;
@@ -22,7 +22,7 @@ public class BlogPostServiceImpl extends BaseContentService<BlogPost, BlogPostRe
         e.setCategory(support.text(r.category()));
         e.setSummary(support.text(r.summary()));
         e.setBodyMarkdown(r.bodyMarkdown());
-        e.setCoverImage(support.reference(MediaAsset.class, r.coverImageId(), false));
+        e.setCoverImage(support.media(r.coverImageId(), false, MediaType.IMAGE));
         e.setSeoTitle(support.text(r.seoTitle()));
         e.setMetaDescription(support.text(r.metaDescription()));
         e.setFeatured(r.featured());

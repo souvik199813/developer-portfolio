@@ -19,7 +19,7 @@ public class ResumeServiceImpl extends BaseContentService<Resume, ResumeRequest,
         e.setProfile(support.reference(Profile.class, r.profileId(), true));
         e.setTitle(support.text(r.title()));
         e.setVersionLabel(support.text(r.versionLabel()));
-        e.setDocument(support.reference(MediaAsset.class, r.documentId(), true));
+        e.setDocument(support.media(r.documentId(), true, MediaType.DOCUMENT));
         e.setDescription(r.description());
         if (e.getDocument().getMediaType() != MediaType.DOCUMENT) throw new BadRequestException();
     }

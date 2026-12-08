@@ -15,8 +15,10 @@ spring:
 
   jpa:
     open-in-view: false
+
     hibernate:
       ddl-auto: validate
+
     properties:
       hibernate:
         jdbc:
@@ -39,6 +41,7 @@ spring:
 
   cache:
     type: redis
+
     redis:
       time-to-live: 30m
       cache-null-values: false
@@ -86,7 +89,6 @@ portfolio:
   # ========================================
 
   email:
-
     enabled: ${PORTFOLIO_EMAIL_ENABLED:false}
 
     sender:
@@ -95,6 +97,35 @@ portfolio:
 
     brevo:
       api-key: "${BREVO_API_KEY:}"
+
+    # Password recovery and invitation links
+
+    frontend-url: "${PORTFOLIO_FRONTEND_URL:http://localhost:4200}"
+
+  # ========================================
+  # MEDIA STORAGE CONFIGURATION
+  # ========================================
+
+  media:
+
+    # Supported providers:
+    # LOCAL          - Local filesystem
+    # OBJECT_STORAGE - Supabase cloud storage
+
+    provider: "${PORTFOLIO_MEDIA_PROVIDER:LOCAL}"
+
+    # Local development file storage
+
+    local-directory: "${PORTFOLIO_MEDIA_LOCAL_DIRECTORY:./portfolio-media}"
+
+    # ======================================
+    # SUPABASE CLOUD STORAGE
+    # ======================================
+
+    supabase:
+      url: "${SUPABASE_URL:}"
+      bucket: "${SUPABASE_STORAGE_BUCKET:portfolio-media}"
+      service-role-key: "${SUPABASE_SERVICE_ROLE_KEY:}"
 
 # ==========================================
 # SERVER CONFIGURATION
@@ -122,8 +153,10 @@ management:
   health:
     db:
       enabled: true
+
     redis:
       enabled: true
+
     mail:
       enabled: false
 

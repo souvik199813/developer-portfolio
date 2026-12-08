@@ -22,7 +22,7 @@ public class ProjectServiceImpl extends BaseContentService<Project, ProjectReque
         e.setCategory(support.text(r.category()));
         e.setShortDescription(r.shortDescription());
         e.setOverview(r.overview());
-        e.setThumbnail(support.reference(MediaAsset.class, r.thumbnailId(), false));
+        e.setThumbnail(support.media(r.thumbnailId(), false, MediaType.IMAGE));
         e.setGithubUrl(support.https(r.githubUrl()));
         e.setDemoUrl(support.https(r.demoUrl()));
         e.setStartDate(r.startDate());

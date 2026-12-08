@@ -14,15 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 @PreAuthorize("hasRole('SUPER_ADMIN')")
 public class AdministratorManagementService {
     private final AdminUserRepository users;private final RefreshTokenRepository tokens;private final PasswordResetTokenRepository resets;
-    private final PasswordEncoder encoder;private final BusinessSupport support;
-    public AdministratorManagementService(AdminUserRepository users,RefreshTokenRepository tokens,PasswordResetTokenRepository resets,PasswordEncoder encoder,BusinessSupport support){this.users=users;this.tokens=tokens;this.resets=resets;this.encoder=encoder;this.support=support;}
+    private final PasswordEncoder encoder;private final BusinessSupport support;private final EmailNotifications mail;
+    public AdministratorManagementService(AdminUserRepository users,RefreshTokenRepository tokens,PasswordResetTokenRepository resets,PasswordEncoder encoder,BusinessSupport support,EmailNotifications mail){this.mail=mail;this.users=users;this.tokens=tokens;this.resets=resets;this.encoder=encoder;this.support=support;}
     @Transactional(readOnly=true) public PageResponse<AdministratorManagementResponse> list(int page,int size){return PageResponse.from(users.findAll(BusinessSupport.page(page,size,"id")).map(AdministratorManagementResponse::from));}
     private AdminUser superAdmin(){var actor=support.actor();if(actor.getRole()!=AdminRole.SUPER_ADMIN || actor.getStatus()!=AdminStatus.ACTIVE)throw new AuthenticationFailedException();return actor;}
     @Transactional public AdministratorManagementResponse create(AdministratorCreateRequest r){
         support.lock();superAdmin();String email=support.email(r.email());if(users.existsByEmail(email))throw new ConflictException();
         if(!TokenSecrets.validPasswordBytes(r.password()) || r.password().isBlank() || r.password().length()<15)throw new BadRequestException();
         AdminUser e=new AdminUser();e.setFullName(support.text(r.fullName()));e.setEmail(email);e.setPasswordHash(encoder.encode(r.password()));e.setRole(r.role());e.setStatus(AdminStatus.ACTIVE);e.setPasswordChangedAt(Instant.now());
-        e=users.saveAndFlush(e);support.audit("CREATE","AdminUser",e.getId());return AdministratorManagementResponse.from(e);
+        e=users.saveAndFlush(e);support.audit("CREATE","AdminUser",e.getId());mail.afterCommit(EmailTemplateType.ADMINISTRATOR_INVITATION,e.getEmail(),e.getFullName(),java.util.Map.of("name",e.getFullName(),"url",mail.forgotUrl()),null);return AdministratorManagementResponse.from(e);
     }
     @Transactional public AdministratorManagementResponse access(UUID id,AdministratorAccessRequest r){
         support.lock();AdminUser actor=superAdmin();if(actor.getId().equals(id))throw new BadRequestException(); // current super-admin cannot remove their own access

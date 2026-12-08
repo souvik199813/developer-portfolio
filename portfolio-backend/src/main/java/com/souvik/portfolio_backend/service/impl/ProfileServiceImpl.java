@@ -29,8 +29,8 @@ public class ProfileServiceImpl extends BaseContentService<Profile, ProfileReque
         e.setPhoneVisible(r.phoneVisible());
         e.setExperienceStartDate(r.experienceStartDate());
         e.setAvailabilityStatus(r.availabilityStatus());
-        e.setProfileImage(support.reference(MediaAsset.class, r.profileImageId(), false));
-        e.setCoverImage(support.reference(MediaAsset.class, r.coverImageId(), false));
+        e.setProfileImage(support.media(r.profileImageId(), false, MediaType.IMAGE));
+        e.setCoverImage(support.media(r.coverImageId(), false, MediaType.IMAGE));
         if ((e.isEmailVisible() && e.getEmail() == null) || (e.isPhoneVisible() && e.getPhone() == null)) throw new BadRequestException();
     }
 }

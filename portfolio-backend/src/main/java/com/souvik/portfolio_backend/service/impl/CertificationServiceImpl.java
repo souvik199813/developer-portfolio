@@ -25,8 +25,8 @@ public class CertificationServiceImpl extends BaseContentService<Certification, 
         e.setCompletionLabel(support.text(r.completionLabel()));
         e.setCredentialId(support.text(r.credentialId()));
         e.setVerificationUrl(support.https(r.verificationUrl()));
-        e.setImage(support.reference(MediaAsset.class, r.imageId(), false));
-        e.setDocument(support.reference(MediaAsset.class, r.documentId(), false));
+        e.setImage(support.media(r.imageId(), false, MediaType.IMAGE));
+        e.setDocument(support.media(r.documentId(), false, MediaType.DOCUMENT));
         e.setFeatured(r.featured());
         e.setDisplayOrder(r.displayOrder());
         support.ordered(e.getIssuedOn(), e.getExpiresOn());

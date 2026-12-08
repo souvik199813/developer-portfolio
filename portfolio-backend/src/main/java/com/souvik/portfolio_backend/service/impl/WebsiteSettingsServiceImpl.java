@@ -18,8 +18,8 @@ public class WebsiteSettingsServiceImpl extends BaseContentService<WebsiteSettin
         if (e.getId() != null && !e.getProfile().getId().equals(r.profileId())) throw new BadRequestException();
         e.setProfile(support.reference(Profile.class, r.profileId(), true));
         e.setTagline(support.text(r.tagline()));
-        e.setLogo(support.reference(MediaAsset.class, r.logoId(), false));
-        e.setFavicon(support.reference(MediaAsset.class, r.faviconId(), false));
+        e.setLogo(support.media(r.logoId(), false, MediaType.IMAGE));
+        e.setFavicon(support.media(r.faviconId(), false, MediaType.IMAGE));
         e.setDefaultTheme(r.defaultTheme());
         e.setAccentColor(support.text(r.accentColor()));
         e.setNavigation(support.boundedJson(r.navigation()));
@@ -29,7 +29,7 @@ public class WebsiteSettingsServiceImpl extends BaseContentService<WebsiteSettin
         e.setSeoTitle(support.text(r.seoTitle()));
         e.setMetaDescription(support.text(r.metaDescription()));
         e.setSeoKeywords(support.boundedJson(r.seoKeywords()));
-        e.setSocialImage(support.reference(MediaAsset.class, r.socialImageId(), false));
+        e.setSocialImage(support.media(r.socialImageId(), false, MediaType.IMAGE));
         e.setRememberSessions(r.rememberSessions());
         e.setContactNotifications(r.contactNotifications());
         e.setActivityNotifications(r.activityNotifications());

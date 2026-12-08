@@ -20,7 +20,7 @@ public class ExperienceServiceImpl extends BaseContentService<Experience, Experi
         e.setSlug(support.text(r.slug()));
         e.setCompanyName(support.text(r.companyName()));
         e.setJobTitle(support.text(r.jobTitle()));
-        e.setCompanyLogo(support.reference(MediaAsset.class, r.companyLogoId(), false));
+        e.setCompanyLogo(support.media(r.companyLogoId(), false, MediaType.IMAGE));
         e.setEmploymentType(r.employmentType());
         e.setLocation(support.text(r.location()));
         e.setStartDate(r.startDate());
