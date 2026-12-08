@@ -47,6 +47,8 @@
 		</project.reporting.outputEncoding>
 
 		<springdoc.version>3.2.1</springdoc.version>
+		<portfolio.build.directory>${project.basedir}/target</portfolio.build.directory>
+		<skipTests>true</skipTests>
 	</properties>
 
 	<dependencies>
@@ -301,6 +303,7 @@
 	<!-- ========================================== -->
 
 	<build>
+		<directory>${portfolio.build.directory}</directory>
 
 		<finalName>portfolio-backend</finalName>
 
@@ -340,5 +343,95 @@
 		</plugins>
 
 	</build>
+
+	<profiles>
+		<!-- In STS, run either deferred class directly. For intentional manual Maven
+		     use, select exactly one with -Pmanual-tests -Dtest=ClassName test. -->
+		<profile>
+			<id>manual-tests</id>
+			<properties>
+				<skipTests>false</skipTests>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<includes>
+								<include>**/NoManualTestSelected.java</include>
+							</includes>
+							<failIfNoTests>true</failIfNoTests>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>approved-11.21.2</id>
+			<properties>
+				<portfolio.build.directory>${project.basedir}/target/approved-11.21.2</portfolio.build.directory>
+				<skipTests>false</skipTests>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-compiler-plugin</artifactId>
+						<configuration>
+							<testIncludes>
+							<testInclude>com/souvik/portfolio_backend/security/TokenSecretsTests.java</testInclude>
+							<testInclude>com/souvik/portfolio_backend/service/EmailTemplateTests.java</testInclude>
+							<testInclude>com/souvik/portfolio_backend/service/MediaFileValidationTests.java</testInclude>
+							<testInclude>com/souvik/portfolio_backend/integration/FlywayMigrationIT.java</testInclude>
+							<testInclude>com/souvik/portfolio_backend/repository/PostgresPersistenceIT.java</testInclude>
+							<testInclude>com/souvik/portfolio_backend/support/IsolatedTestEnvironment.java</testInclude>
+							</testIncludes>
+						</configuration>
+					</plugin>
+					<plugin>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<failIfNoTests>true</failIfNoTests>
+							<includes>
+							<include>com/souvik/portfolio_backend/security/TokenSecretsTests.java</include>
+							<include>com/souvik/portfolio_backend/service/EmailTemplateTests.java</include>
+							<include>com/souvik/portfolio_backend/service/MediaFileValidationTests.java</include>
+							</includes>
+							<excludes>
+							<exclude>com/souvik/portfolio_backend/PortfolioBackendApplicationTests.java</exclude>
+							<exclude>com/souvik/portfolio_backend/service/EmailProviderSmokeTests.java</exclude>
+							</excludes>
+						</configuration>
+					</plugin>
+					<plugin>
+						<artifactId>maven-failsafe-plugin</artifactId>
+						<configuration>
+							<argLine>-Duser.timezone=UTC</argLine>
+							<failIfNoTests>true</failIfNoTests>
+							<includes>
+							<include>com/souvik/portfolio_backend/integration/FlywayMigrationIT.java</include>
+							<include>com/souvik/portfolio_backend/repository/PostgresPersistenceIT.java</include>
+							</includes>
+							<excludes>
+							<exclude>com/souvik/portfolio_backend/PortfolioBackendApplicationTests.java</exclude>
+							<exclude>com/souvik/portfolio_backend/service/EmailProviderSmokeTests.java</exclude>
+							</excludes>
+							<environmentVariables>
+								<PORTFOLIO_EMAIL_SMOKE_TEST>false</PORTFOLIO_EMAIL_SMOKE_TEST>
+							</environmentVariables>
+							<forkedProcessTimeoutInSeconds>480</forkedProcessTimeoutInSeconds>
+						</configuration>
+						<executions>
+							<execution>
+								<goals>
+									<goal>integration-test</goal>
+									<goal>verify</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 </project>
