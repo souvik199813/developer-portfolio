@@ -1,3 +1,4 @@
+
 # ==========================================
 # PORTFOLIO BACKEND
 # COMMON APPLICATION CONFIGURATION
@@ -70,10 +71,30 @@ spring:
 # ==========================================
 
 portfolio:
+
+  # ========================================
+  # REDIS SNAPSHOT CACHE
+  # ========================================
+
   cache:
     snapshot:
       enabled: true
       ttl-seconds: 300
+
+  # ========================================
+  # BREVO EMAIL CONFIGURATION
+  # ========================================
+
+  email:
+
+    enabled: ${PORTFOLIO_EMAIL_ENABLED:false}
+
+    sender:
+      name: "${PORTFOLIO_EMAIL_SENDER_NAME:Souvik Dutta | Developer Portfolio}"
+      email: "${PORTFOLIO_EMAIL_SENDER_ADDRESS:}"
+
+    brevo:
+      api-key: "${BREVO_API_KEY:}"
 
 # ==========================================
 # SERVER CONFIGURATION
@@ -88,6 +109,7 @@ server:
 # ==========================================
 
 management:
+
   endpoints:
     web:
       exposure:
@@ -110,6 +132,7 @@ management:
 # ==========================================
 
 logging:
+
   level:
     root: INFO
 
