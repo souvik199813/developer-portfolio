@@ -8,6 +8,7 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.UUID;
 
 import org.flywaydb.core.Flyway;
@@ -18,13 +19,47 @@ import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.testcontainers.core.CreateContainerCmdModifier;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
+
+import com.github.dockerjava.api.command.CreateContainerCmd;
+import com.github.dockerjava.api.model.ExposedPort;
+import com.github.dockerjava.api.model.Ports;
 
 public final class IsolatedTestEnvironment implements AutoCloseable {
     public static final String IMAGE = "postgres:18.7";
     public static final String LABEL = "com.souvik.portfolio.approved-phase";
+    private static final String LOOPBACK = "127.0.0.1";
     private final PostgreSQLContainer postgres;
+
+    // Registered on the test classpath so Ryuk receives the same policy before its first start.
+    public static final class LoopbackPorts implements CreateContainerCmdModifier {
+        @Override
+        public CreateContainerCmd modify(CreateContainerCmd command) {
+            var host = command.getHostConfig();
+            if (host == null || Boolean.TRUE.equals(host.getPublishAllPorts())) {
+                throw new IllegalStateException("Expected explicit test port mappings");
+            }
+            var ports = host.getPortBindings();
+            if (ports != null) {
+                for (var bindings : ports.getBindings().values()) {
+                    if (bindings == null || bindings.length == 0) {
+                        throw new IllegalStateException("Missing test port binding");
+                    }
+                    for (int i = 0; i < bindings.length; i++) {
+                        String port = bindings[i].getHostPortSpec();
+                        if (port != null && !port.isEmpty() && !"0".equals(port)) {
+                            throw new IllegalStateException("Fixed test host ports are forbidden");
+                        }
+                        // Retain the container port, protocol and mapping count. Docker chooses the host port.
+                        bindings[i] = Ports.Binding.bindIp(LOOPBACK);
+                    }
+                }
+            }
+            return command;
+        }
+    }
 
     private IsolatedTestEnvironment(String phase) {
         String suffix = UUID.randomUUID().toString().replace("-", "");
@@ -45,9 +80,19 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
     }
 
     private static IsolatedTestEnvironment start(String phase) {
+        if (ServiceLoader.load(CreateContainerCmdModifier.class).stream()
+                .noneMatch(provider -> provider.type() == LoopbackPorts.class)) {
+            throw new IllegalStateException("Missing Testcontainers loopback port modifier");
+        }
         var environment = new IsolatedTestEnvironment(phase);
         try {
             environment.postgres.start();
+            var ports = environment.postgres.getCurrentContainerInfo().getNetworkSettings().getPorts();
+            var bindings = ports.getBindings().get(ExposedPort.tcp(5432));
+            if (bindings == null || bindings.length != 1 || !LOOPBACK.equals(bindings[0].getHostIp())
+                    || !String.valueOf(environment.postgres.getMappedPort(5432)).equals(bindings[0].getHostPortSpec())) {
+                throw new IllegalStateException("Expected PostgreSQL published only on IPv4 loopback");
+            }
             environment.jdbcUrl();
             return environment;
         } catch (RuntimeException | Error failure) {
