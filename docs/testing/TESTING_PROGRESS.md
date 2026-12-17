@@ -1,10 +1,18 @@
 # Backend automated testing progress
 
-**Guarded automation PASSED · Final backend acceptance PENDING**
+## CI-DEF-001 · GitHub Actions inherited MAVEN_ARGS conflict
+
+**Local correction verified, GitHub execution pending.**
+
+On 17 December 2026, the first reported GitHub run for `e28b7d4` failed before Maven. Only the guarded PowerShell child now receives an environment copy without `MAVEN_ARGS`. YAML parsing, both embedded Python syntax checks, child and parent environment probes, direct launcher rejection, synthetic Docker monitoring and `git diff --check` passed locally. See the [defect record](DEFECT_REGISTER.md#ci-def-001).
+
+The next check is a new GitHub run on a revision containing the correction. No Maven suite or live Docker run was repeated for this change. The results below are from the earlier local campaign.
+
+## Local guarded automation PASSED · Final backend acceptance PENDING
 
 The two cumulative selections each verified 120 distinct cases (33 unit and 87 integration) across 22 classes. This is 113 Java methods, including one with eight parameterized invocations. The original 34 passed alongside 86 new cases. Both excluded manual classes remain deferred. No production code changed.
 
-Branch `main` at `18cf4694c47dea4f802c66004966f10320b1f9ed`. Last completed execution 11.21.18 at 2026-12-17 10:53:14 IST. **Next task** — Review RISK-01 and RISK-02 for separate design approval and prioritize the missing snapshot projection tests. Final acceptance PENDING.
+The campaign ran on `main` from `18cf469` and was committed as `e28b7d4`. Last completed local execution 11.21.18 at 2026-12-17 10:53:14 IST. RISK-01, RISK-02 and the missing snapshot projection tests remain separate follow-up items.
 
 | Phase | Scope | Status | Start – end IST | Seconds | Unit | IT | Passed | Failed | Errors | Skipped | Containers |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|

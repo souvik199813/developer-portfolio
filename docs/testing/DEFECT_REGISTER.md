@@ -1,5 +1,18 @@
 # Backend defect and risk register
 
+## CI-DEF-001
+
+**GitHub Actions inherited MAVEN_ARGS conflict** · 17 December 2026
+
+**Local correction verified, GitHub execution pending.**
+
+- The reported first `guarded-build` run for `e28b7d4` exited 1 at `test-approved.ps1` line 17 before Maven started. The workflow passed its inherited environment to PowerShell. The launcher correctly rejected the presence of `MAVEN_ARGS`. The error identified no other override.
+- In [backend-verify.yml](../../.github/workflows/backend-verify.yml), Python now copies the environment, removes only `MAVEN_ARGS` from that copy and passes it to the guarded build. The parent and Docker observer retain their environments. Launcher validation and Maven profiles are unchanged.
+- SnakeYAML parsed the workflow and both Python blocks compiled. A local harness captured the workflow's subprocess arguments and passed its environment to Windows PowerShell probes. With a synthetic, empty or absent `MAVEN_ARGS`, the child lacked the key and all other entries matched the parent. The parent stayed unchanged. The launcher rejected a direct `MAVEN_ARGS` override and a retained `MAVEN_OPTS` override with exit 1 before Maven.
+- The unchanged Docker monitor accepted a simulated loopback Ryuk start and destruction. It rejected wildcard IPv4 and IPv6 requests, a fixed port, an effective wildcard binding and publish-all. This check used synthetic events. Confirm the corrected workflow on GitHub before closing the defect.
+
+## Historical assessment
+
 This section preserves the initial assessment. See [current outcomes](#automated-campaign-from-18cf469) for reproductions and decisions. The 16 December recovery brief identifies one resolved defect and nine original findings. RISK-09A covers host isolation and RISK-09B covers phase registration. Both are resolved for the current campaign. Priorities below are proposed triage priorities based on potential impact. P1 warrants early investigation and P2 needs clarification or resilience work. A risk is open until verified against an agreed requirement. References use the [case matrix](TEST_CASE_MATRIX.md). Planned checks have no execution credit. Source references refer to the backend working tree at the [checkpoint](TESTING_PROGRESS.md).
 
 ## AUTH-DEF-001 · Mandatory JWT issued-at claim validation

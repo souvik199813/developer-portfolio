@@ -49,8 +49,11 @@ jobs:
                                '--filter', 'type=container', '--filter', 'event=start',
                                '--filter', 'event=destroy', '--format', '{{.Action}} {{.Actor.ID}}'],
                               stdout=sp.PIPE, text=True)
+          build_env = os.environ.copy()
+          build_env.pop("MAVEN_ARGS", None)
           build = sp.Popen(['pwsh', '-NoProfile', '-NonInteractive', '-File',
-                            './scripts/test-approved.ps1', '-Phase', '11.21.18'], start_new_session=True)
+                            './scripts/test-approved.ps1', '-Phase', '11.21.18'],
+                           env=build_env, start_new_session=True)
           started, destroyed, images, errors = set(), set(), set(), []
 
           def monitor():
