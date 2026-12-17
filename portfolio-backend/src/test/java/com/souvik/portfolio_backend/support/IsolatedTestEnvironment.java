@@ -79,7 +79,10 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
         return start("11.21.3");
     }
 
-    private static IsolatedTestEnvironment start(String phase) {
+    public static IsolatedTestEnvironment start(String phase) {
+        if (!phase.matches("11\\.21\\.(?:[2-9]|1[0-8])")) {
+            throw new IllegalArgumentException("Unknown approved phase");
+        }
         if (ServiceLoader.load(CreateContainerCmdModifier.class).stream()
                 .noneMatch(provider -> provider.type() == LoopbackPorts.class)) {
             throw new IllegalStateException("Missing Testcontainers loopback port modifier");
@@ -115,7 +118,7 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
                 || !("localhost".equals(address.getHost()) || "127.0.0.1".equals(address.getHost()))
                 || address.getPort() == 5432 || address.getPort() != postgres.getMappedPort(5432)
                 || !address.getPath().equals("/" + postgres.getDatabaseName())
-                || !address.getPath().matches("/phase_11_21_[23]_[a-f0-9]{32}")) {
+                || !address.getPath().matches("/phase_11_21_(?:[2-9]|1[0-8])_[a-f0-9]{32}")) {
             throw new IllegalStateException("Expected a dynamically mapped, local PostgreSQL test database");
         }
         return url + (url.contains("?") ? "&" : "?") + "connectTimeout=5&socketTimeout=15";
@@ -154,6 +157,8 @@ public final class IsolatedTestEnvironment implements AutoCloseable {
         sources.addFirst(new MapPropertySource("isolatedPostgres", Map.of(
                 "spring.config.location", "classpath:/application-test.yaml",
                 "PORTFOLIO_JWT_SECRET", syntheticSecret,
+                "portfolio.cache.snapshot.enabled", Boolean.toString(databaseName().matches("phase_11_21_(7|16|17)_.*")),
+                "portfolio.cache.snapshot.ttl-seconds", "5",
                 "isolated.postgres.url", url,
                 "isolated.postgres.username", postgres.getUsername(),
                 "isolated.postgres.password", postgres.getPassword(),

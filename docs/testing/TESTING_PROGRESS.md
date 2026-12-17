@@ -1,72 +1,49 @@
-# Developer Portfolio backend testing progress
+# Backend automated testing progress
 
-**RECOVERY BASELINE PASS · 11.21.3 VERIFIED · Final backend acceptance PENDING**
+**Guarded automation PASSED · Final backend acceptance PENDING**
 
-Last updated 2026-12-16 21:04:21 IST (UTC+05:30). Branch `main`. Last verified commit `ee727f0a3427337c840bf0865b383a2f9a77c698`.
+The two cumulative selections each verified 120 distinct cases (33 unit and 87 integration) across 22 classes. This is 113 Java methods, including one with eight parameterized invocations. The original 34 passed alongside 86 new cases. Both excluded manual classes remain deferred. No production code changed.
 
-The backend uses Java 17, Spring Boot 4.2.0, MVC, Security and JWT, JPA/Hibernate, PostgreSQL, Flyway, Redis, mail, local and cloud media storage and Maven WAR packaging. Tests use JUnit, Mockito, Testcontainers, Surefire and Failsafe.
+Branch `main` at `18cf4694c47dea4f802c66004966f10320b1f9ed`. Last completed execution 11.21.18 at 2026-12-17 10:53:14 IST. **Next task** — Review RISK-01 and RISK-02 for separate design approval and prioritize the missing snapshot projection tests. Final acceptance PENDING.
 
-## Current checkpoint
+| Phase | Scope | Status | Start – end IST | Seconds | Unit | IT | Passed | Failed | Errors | Skipped | Containers |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11.21.4 | Administrator management | PASSED | 2026-12-16 21:20:48.133 – 21:21:30.428 | 42.295 | 9 | 4 | 13 | 0 | 0 | 0 | 2 |
+| 11.21.5 | Portfolio CRUD APIs | PASSED | 2026-12-16 21:25:27.888 – 21:26:12.459 | 44.571 | 9 | 23 | 32 | 0 | 0 | 0 | 2 |
+| 11.21.6 | Publishing and snapshots | PASSED | 2026-12-17 10:28:44.640 – 10:30:14.826 | 90.186 | 9 | 3 | 12 | 0 | 0 | 0 | 2 |
+| 11.21.7 | Redis caching | PASSED | 2026-12-17 10:30:38.810 – 10:31:39.108 | 60.298 | 9 | 4 | 13 | 0 | 0 | 0 | 3 |
+| 11.21.8 | Contact and email integration | PASSED | 2026-12-17 10:32:05.865 – 10:33:08.538 | 62.673 | 12 | 5 | 17 | 0 | 0 | 0 | 2 |
+| 11.21.9 | HTML email templates | PASSED | 2026-12-17 10:33:38.895 – 10:34:10.385 | 31.490 | 17 | 0 | 17 | 0 | 0 | 0 | 0 |
+| 11.21.10 | Password recovery | PASSED | 2026-12-17 10:34:27.540 – 10:35:32.572 | 65.032 | 9 | 6 | 15 | 0 | 0 | 0 | 2 |
+| 11.21.11 | Media APIs | PASSED | 2026-12-17 10:35:56.215 – 10:36:57.835 | 61.620 | 9 | 5 | 14 | 0 | 0 | 0 | 2 |
+| 11.21.12 | Image and PDF validation | PASSED | 2026-12-17 10:37:22.111 – 10:37:52.465 | 30.354 | 12 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 11.21.13 | Local and cloud storage | PASSED | 2026-12-17 10:38:09.253 – 10:38:43.819 | 34.566 | 12 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 11.21.14 | Validation and exception handling | PASSED | 2026-12-17 10:39:03.206 – 10:40:03.127 | 59.921 | 9 | 3 | 12 | 0 | 0 | 0 | 2 |
+| 11.21.15 | Security and authorization | PASSED | 2026-12-17 10:40:30.335 – 10:41:30.252 | 59.917 | 9 | 4 | 13 | 0 | 0 | 0 | 2 |
+| 11.21.16 | Concurrency and performance | PASSED | 2026-12-17 10:43:50.444 – 10:44:54.904 | 64.460 | 9 | 5 | 14 | 0 | 0 | 0 | 3 |
+| 11.21.17 | Integration and regression | PASSED | 2026-12-17 10:45:25.246 – 10:48:35.904 | 190.658 | 33 | 87 | 120 | 0 | 0 | 0 | 20 |
+| 11.21.18 | Final Maven build and WAR verification | PASSED | 2026-12-17 10:49:01.981 – 10:53:14.203 | 252.222 | 33 | 87 | 120 | 0 | 0 | 0 | 20 |
 
-On 16 December 2026, the guarded 11.21.2 rerun passed 18/18 and 11.21.3 passed 34/34 cumulative, with zero failures, errors or skips and both exits 0. All eleven container publications used dynamically allocated ports on 127.0.0.1. Teardown and development resource preservation passed for both runs. See the [execution report](FINAL_TEST_EXECUTION_REPORT.md#corrected-regression-baseline) for corrected runs R2 and R3 and the earlier isolation failure.
+See [execution details](FINAL_TEST_EXECUTION_REPORT.md#automated-campaign-from-18cf469), [case membership](TEST_CASE_MATRIX.md#automated-campaign-from-18cf469) and [issue history](DEFECT_REGISTER.md#automated-campaign-from-18cf469). See also [coverage](CODE_COVERAGE_REPORT.md) and [resume instructions](RESUME_INSTRUCTIONS.md).
 
-**Next action** — await authorization for 11.21.4 administrator management and the corresponding RISK-09B guard extensions. No phase is currently blocked by Docker host binding. No work on 11.21.4 has started.
 
-## Phase matrix
+## Prior milestones
 
-Completed refers to evidence for that phase's defined tests. Partial means specific related checks exist with major scope remaining. Pending means no dedicated phase result is established. Blocked records an explicit hold. The recovery brief did not include the original phase-by-phase audit table. The classifications below are reconstructed from the approved inventory and XML and updated with the corrected baseline.
+11.21.1 unit testing, 11.21.2 PostgreSQL and 11.21.3 authentication all PASSED in recovery. Their 34 distinct methods passed again in both cumulative runs. The 16 December ledger and source hashes remain in commit `18cf469`.
 
-| Phase | Area | Status | Evidence or remaining scope |
-|---|---|---|---|
-| 11.21.1 | Maven compilation and unit testing | Completed | H1 unit evidence and R2 compilation with nine unit passes |
-| 11.21.2 | PostgreSQL, Flyway and JPA | Completed | R2 passed 18 with five verified loopback bindings |
-| 11.21.3 | Authentication and JWT | Completed | R3 passed 34 cumulative with six verified loopback bindings |
-| 11.21.4 | Administrator management | Pending | No work started |
-| 11.21.5 | Portfolio CRUD APIs | Pending | Repository checks do not establish API behavior |
-| 11.21.6 | Publishing and snapshots | Partial | JPA-02 covers snapshot persistence only |
-| 11.21.7 | Redis caching | Pending | Cache disabled in isolated context |
-| 11.21.8 | Contact and email integration | Pending | Rendering and mocked calls provide no delivery evidence |
-| 11.21.9 | HTML email templates | Partial | TPL-01 to TPL-03 cover escaping, link rejection and rendering |
-| 11.21.10 | Password recovery | Pending | Authenticated password change is a separate workflow |
-| 11.21.11 | Media APIs | Partial | MED-03 checks reference logic only. HTTP lifecycle pending |
-| 11.21.12 | Image and PDF validation | Partial | MED-01 and MED-02 cover disguised input and valid PNG. PDF pending |
-| 11.21.13 | Local and cloud storage | Pending | Temporary directories only |
-| 11.21.14 | Validation and exception handling | Partial | R3 covers selected authentication errors and malformed requests |
-| 11.21.15 | Security and authorization | Partial | R3 covers JWT, filters and roles. Full access matrix pending |
-| 11.21.16 | Concurrency and performance | Partial | JPA locking and R3 authentication races covered. Performance pending |
-| 11.21.17 | Integration and regression | Partial | Guarded regression through R3 only |
-| 11.21.18 | Final Maven build and WAR verification | Pending | Earlier Maven verification does not establish final WAR acceptance |
+## Interpretation and remaining work
 
-## Defects, risks and deferred work
+PASSED applies to the registered automated assertions in each row. Some tests deliberately reproduce open risks. Passing those assertions confirms the observed behavior, including duplicate provider acceptance and unavailable media. A green suite cannot settle the corresponding product decisions.
 
-AUTH-DEF-001 passed fresh regression. RISK-09A is resolved. RISK-01 through RISK-08 and RISK-09B remain open in the [defect register](DEFECT_REGISTER.md). See the [case matrix](TEST_CASE_MATRIX.md) for membership, deferred classes and planned groups. `PortfolioBackendApplicationTests` and `EmailProviderSmokeTests` remain manual. [Coverage](CODE_COVERAGE_REPORT.md) is UNMEASURED. Follow the [resume instructions](RESUME_INSTRUCTIONS.md) before any further execution.
-
-## Working-tree verification
-
-At the start of the correction, 15 unstaged production Java formatting edits and six untracked testing documents were present. All 15 production hashes matched the prior checkpoint and remained unchanged. SHA-256 comparison also preserved the POM, launcher, application-test.yaml, 18 migrations and all other existing backend source and test files outside the approved helper.
-
-The correction modifies `support/IsolatedTestEnvironment.java` under the Java test package and adds the untracked test resource `META-INF/services/org.testcontainers.core.CreateContainerCmdModifier`. The six documents in `docs/testing/` have been updated. There are 16 modified tracked files and seven untracked files. Nothing is staged.
-
-Start and end hashes below are relative to `portfolio-backend/src/main/java/com/souvik/portfolio_backend/`.
-
-| Java source | SHA-256 |
+| Area | Evidence boundary or next action |
 |---|---|
-| `config/AdminBootstrapConfig.java` | `9894D9615CBEC7C5492F7E8AA72BF5575557F0B5656B1590EF923BFF4125068A` |
-| `config/EmailConfig.java` | `66B82CF78FAF5AAAAEA6BB4FC8E3F4C78B273D0F0F2EA6E8642BEAC44BB992A4` |
-| `config/JwtConfig.java` | `463E06606AA66E795ACCFB219A4CF1C3AC7C220CBE9101BBF123F30501F49B87` |
-| `config/NotificationConfig.java` | `5D6CBDD331F5A403A312FE9DD6BB50115374AF303F22B010B83852ACED6BB1A9` |
-| `controller/AuthController.java` | `B5A3DD46F5014BD238E2F485343457F2CA2A36C26BD65CA7F162AAB21C364358` |
-| `controller/ContactController.java` | `9DA25DF0BD051681023A605B7B7E430CE9BFC2531FF79425CA829AB11578DC66` |
-| `controller/MediaFileController.java` | `7B19BB7725B3269D69562E16DE0D7197B2A1D7E1B437B1C57149C81A971E0DD7` |
-| `service/AuthService.java` | `D8953458FE535B9D85157AF6AD7EEC58C0E2DF8D7206D6E44974C9D978CD54CC` |
-| `service/MediaFileService.java` | `95D8A6E4E9142173012765AC64DDFE4733E22F765C3EAC25DFE21EF3E0E7F160` |
-| `service/PasswordResetService.java` | `DB7630B639ABAB5EE613E9264E9E1685772D4240143B2B7FE3EE6A164D74FBF1` |
-| `service/impl/AchievementServiceImpl.java` | `2413231058A078FD3126B9567A4A0D60FD8CED5853311834F4EBEE313C18100E` |
-| `service/impl/BlogPostServiceImpl.java` | `9063CD189787387CDD497DD0A4AD4A2B42AC8765E6E40341257D003B3A774638` |
-| `service/impl/BlogTagServiceImpl.java` | `B95A779244FC6EBD7D9274BC7D1BB91E77A254864EF4C115BDCB95F8D1150D0E` |
-| `service/impl/CertificationServiceImpl.java` | `D1B23B741F8C92E07AFB5D3FE0AB888AAAD0E0387F2BCE98B0859E27D56D6F26` |
-| `service/impl/EducationServiceImpl.java` | `3165E187437F2DB73886487F02C07F8665586B1AA1FF4FAE97D0221EE3277CD3` |
+| Administrator and content APIs | List, read, create, update, status and deletion were exercised where shown in the matrix. Authorization and malformed inputs were sampled across routes. Exhaustive role-by-object combinations and all boundary permutations remain UNVERIFIED. Clarify ownership and invitation policy. |
+| Snapshots and Redis | A real cache served payloads and PostgreSQL retained authority over the pointer. Outage simulation used an injected connection exception. Physical Redis restart and prolonged network loss remain UNVERIFIED. |
+| Contact and recovery | Transport was fake. Synchronous execution of the notification callback made commit timing observable. Real executor pressure, restart loss and the global daily quota boundary remain UNVERIFIED. Resolve reply status, delivery durability and lockout semantics. |
+| Storage | Only temporary files and fake cloud HTTP responses were used. No live provider credentials were loaded. The compensation test induced cleanup failure with a nonempty temporary directory. Process-crash reconciliation and client-declared MIME policy remain open. |
+| Security | Authenticated HTTP tests used synthetic identities, the real filter chain and database state. The 413/500 tests called framework advice directly. Runtime Actuator exposure, full-server error handling, exhaustive logging and Swagger access policy need review. |
+| Performance | Two-worker races and small fixed samples only. Lock wait time, peak pool pressure, growth over large datasets and production throughput remain UNVERIFIED. |
+| Manual verification | PortfolioBackendApplicationTests and EmailProviderSmokeTests are DEFERRED, excluded from automated compilation and execution. Preserve STS single-class or POM manual-tests workflow. Real mail-client rendering is DEFERRED. |
+| Build | Packaged startup is DEFERRED. The test-only database, cache, provider and loopback safeguards are absent by design in the WAR. The guarded launcher has no isolated packaged startup mode. No deployed instance or live endpoint was used. |
 
-## Update discipline
-
-Preserve prior dated evidence in the execution report before generated files are replaced. Update results in the case matrix by stable case ID. Keep a single row per method. Revisit the register and coverage evidence, then refresh this checkpoint and the resume instructions. Record the tested commit and any working-tree differences. Keep secrets and raw execution logs out of the ledger.
+The next decision is whether to prioritize RISK-01 and RISK-02 and authorize design work for durable deletion and reply dispatch. Keep schema, application policy, production and infrastructure changes subject to separate review.

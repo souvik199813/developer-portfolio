@@ -1,0 +1,135 @@
+name: Backend verification
+
+'on':
+  pull_request:
+    paths: ['portfolio-backend/**', '.github/workflows/backend-verify.yml']
+  push:
+    branches: [main]
+    paths: ['portfolio-backend/**', '.github/workflows/backend-verify.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  guarded-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: portfolio-backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: portfolio-backend/pom.xml
+      - name: Run guarded verification and inspect every Docker publication
+        run: |
+          set -eu
+          docker version
+          chmod +x mvnw
+          python3 - <<'PY'
+          import json, os, signal, subprocess as sp, threading, time
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          def docker(*args):
+              return sp.check_output(['docker', *args], text=True, timeout=15).strip()
+
+          def inventory():
+              return [sorted(docker(*args).splitlines()) for args in
+                      [('ps','-aq'), ('volume','ls','-q'), ('network','ls','-q')]]
+
+          initial = inventory()
+          observer = sp.Popen(['docker', 'events', '--since', str(int(time.time())),
+                               '--filter', 'type=container', '--filter', 'event=start',
+                               '--filter', 'event=destroy', '--format', '{{.Action}} {{.Actor.ID}}'],
+                              stdout=sp.PIPE, text=True)
+          build = sp.Popen(['pwsh', '-NoProfile', '-NonInteractive', '-File',
+                            './scripts/test-approved.ps1', '-Phase', '11.21.18'], start_new_session=True)
+          started, destroyed, images, errors = set(), set(), set(), []
+
+          def monitor():
+              try:
+                  for event in observer.stdout:
+                      action, cid = event.split()
+                      if action == 'destroy':
+                          destroyed.add(cid)
+                          continue
+                      image, requested, effective, publish_all = docker(
+                          'inspect', '--format', '{{.Config.Image}}|{{json .HostConfig.PortBindings}}|{{json .NetworkSettings.Ports}}|{{.HostConfig.PublishAllPorts}}', cid).split('|')
+                      requested, effective = json.loads(requested), json.loads(effective)
+                      if publish_all != 'false' or not requested or requested.keys() != effective.keys():
+                          raise ValueError('Unexpected publication')
+                      for port, bindings in effective.items():
+                          if not bindings or len(bindings) != len(requested[port]):
+                              raise ValueError('Missing binding')
+                          for item in requested[port]:
+                              if item['HostIp'] != '127.0.0.1' or item['HostPort'] not in ('', '0'):
+                                  raise ValueError('Expected dynamic loopback mapping')
+                          for item in bindings:
+                              if item['HostIp'] != '127.0.0.1' or not 0 < int(item['HostPort']) < 65536:
+                                  raise ValueError('Unsafe host mapping')
+                      print(cid[:12], image, effective, flush=True)
+                      started.add(cid)
+                      images.add(image.split(':')[0])
+              except Exception as failure:
+                  errors.append(type(failure).__name__)
+                  if build.poll() is None:
+                      os.killpg(build.pid, signal.SIGTERM)
+
+          thread = threading.Thread(target=monitor, daemon=True)
+          thread.start()
+          code = build.wait()
+          for _ in range(30):
+              if inventory() == initial and started == destroyed:
+                  break
+              time.sleep(1)
+          alive = observer.poll() is None
+          observer.terminate()
+          observer.wait(timeout=10)
+          thread.join(timeout=10)
+          if (code or errors or not alive or thread.is_alive() or started != destroyed
+                  or inventory() != initial or not {'postgres','redis','testcontainers/ryuk'} <= images):
+              raise SystemExit('Guarded verification or Docker isolation check failed')
+          war = Path('target/approved-11.21.18/portfolio-backend.war')
+          with ZipFile(war) as archive:
+              names = set(archive.namelist())
+              assert archive.testzip() is None
+              assert b'Main-Class: org.springframework.boot.loader.launch.WarLauncher' in archive.read('META-INF/MANIFEST.MF')
+              assert 'WEB-INF/classes/com/souvik/portfolio_backend/PortfolioBackendApplication.class' in names
+              assert not any('application-test.yaml' in name or 'testcontainers' in name for name in names)
+              assert any(name.startswith('WEB-INF/lib-provided/tomcat-embed-core-') for name in names)
+              assert len([n for n in names if n.startswith('WEB-INF/classes/db/migration/') and n.endswith('.sql')]) == 18
+          PY
+      - name: Prepare report summaries without JVM properties or test logs
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path('target/approved-11.21.18')
+          for path in root.glob('*-reports/TEST-*.xml'):
+              suite = ET.parse(path).getroot()
+              summary = ET.Element('testsuite', suite.attrib)
+              for case in suite.findall('testcase'):
+                  child = ET.SubElement(summary, 'testcase', case.attrib)
+                  for tag in ('error','failure','skipped'):
+                      if case.find(tag) is not None:
+                          ET.SubElement(child, tag)
+              target = root / 'summary' / path.parent.name / path.name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              ET.ElementTree(summary).write(target, encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: backend-verification
+          retention-days: 7
+          path: |
+            portfolio-backend/target/approved-11.21.18/summary/
+            portfolio-backend/target/approved-11.21.18/jacoco/

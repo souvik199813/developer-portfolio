@@ -1,6 +1,6 @@
 # Backend defect and risk register
 
-The 16 December recovery brief identifies one resolved defect and nine original findings. RISK-09 is now split into resolved host isolation (09A) and open future phase support (09B). Priorities below are proposed triage priorities based on potential impact. P1 warrants early investigation and P2 needs clarification or resilience work. A risk is open until verified against an agreed requirement. References use the [case matrix](TEST_CASE_MATRIX.md). Planned checks have no execution credit. Source references refer to the backend working tree at the [checkpoint](TESTING_PROGRESS.md).
+This section preserves the initial assessment. See [current outcomes](#automated-campaign-from-18cf469) for reproductions and decisions. The 16 December recovery brief identifies one resolved defect and nine original findings. RISK-09A covers host isolation and RISK-09B covers phase registration. Both are resolved for the current campaign. Priorities below are proposed triage priorities based on potential impact. P1 warrants early investigation and P2 needs clarification or resilience work. A risk is open until verified against an agreed requirement. References use the [case matrix](TEST_CASE_MATRIX.md). Planned checks have no execution credit. Source references refer to the backend working tree at the [checkpoint](TESTING_PROGRESS.md).
 
 ## AUTH-DEF-001 · Mandatory JWT issued-at claim validation
 
@@ -93,9 +93,20 @@ The default conversion path could infer an absent issued-at time from expiry. Th
 
 ### RISK-09B · Testing infrastructure extension for future phases
 
-**Design limitation · P1 · OPEN · before 11.21.4 and through 11.21.17**
+**Test infrastructure limitation · P1 · RESOLVED for 11.21.2 through 11.21.18**
 
-- **Evidence and impact.** `pom.xml` and `scripts/test-approved.ps1` register only 11.21.2 and 11.21.3 for guarded execution. New classes and methods need coordinated compiler and runner registration.
-- **Verification.** For each authorized extension compare compiled classes, fresh report filenames, exact methods, dynamic loopback bindings and cleanup. Retain both manual exclusions.
-- **Proposed resolution.** Extend the approved profiles and launcher together under future authorization. Keep existing protections for all additional services.
-- **Regression.** R2 and R3 confirm the present allowlists only. No subsequent phase has been registered by this change.
+The POM and launcher now register the original phases, focused runs, cumulative regression and final build. The helper validates phase identifiers. Both cumulative runs checked the exact original and new methods, eight parameterized names, compiled classes, deferred exclusions and all Docker publications. Unsupported phase, arbitrary selector, additional argument and inherited Maven override probes all exited nonzero before Maven. FIX-16A demonstrated fail-closed method comparison.
+
+## Automated campaign from 18cf469
+
+- INF-01 · 11.21.4. The external observer initially returned a nonzero status on its final event comparison despite launcher exit 0. A follow-up Docker event query verified creation, start and destruction of both inspected IDs and unchanged resources. Added time for event propagation. No application change.
+- FIX-05A · 11.21.5 first compile failed at BackendFixture.upload. Spring 7 multipart requests require the common abstract request builder. Broadened the helper parameter. No tests ran on that attempt.
+- INF-02 · 11.21.5. Docker still reported a pending Ryuk destruction event at the first check. Independent re-query verified both IDs destroyed and unchanged inventory. Observer now waits for inventory restoration.
+- RISK-02 / RISK-06 / RISK-07 · 11.21.8 ContactIT. Confirmed that ContactService.reply can obtain two provider acceptances across rollback and retry. Its update path recorded REPLIED with no send. EmailNotifications.afterCommit logged simulated delivery failures after persistence without retry. These characterization tests passed by reproducing the risks. Confirm manual-status semantics and approve durable dispatch design before changing these components or the schema.
+- RISK-05 · 11.21.10. PasswordRecoveryIT confirmed AuthService.login denies a locked user while JwtConfig and AuthService.refresh still accept the existing session. Alert invocation passed. Policy decision required, no authentication change.
+- RISK-01, RISK-03, RISK-04 · 11.21.11. MediaApiIT demonstrated that MediaFileService.purge can delete the object before a forced rollback restores archived metadata. A failed rollback cleanup left an obstruction at the storage key. A previously published ID stayed in JSON after MediaMetadataService.update restricted access and its download returned 404. Normal compensation succeeded. Durable reconciliation, deletion ordering and visibility policy need separate approval.
+- POL-15 · SecurityBoundaryIT and static review. Production YAML disables Swagger UI and API docs, development settings enable them but SecurityConfig denies unlisted routes. Confirm desired development visibility and per-administrator ownership before any policy changes. Health alone is explicitly permitted. Packaged Actuator exposure remains unverified.
+- INF-03 · 11.21.15 historical Docker event replay initially returned no entries. An independent query confirmed both start and destroy IDs and original inventory. Monitor now collects destroy events on the live stream for longer runs.
+- FIX-16A · First 11.21.16 attempt executed 14 tests, all green in XML, but launcher correctly returned 1. The new BackendConcurrencyIT manifest was empty because the methods had an intervening @Timeout annotation. Registered all five explicit names without altering tests. Independent Docker replay verified all three destructions. Kept live observer running until inventory restoration on retry.
+
+RISK-09B is RESOLVED for the registered phases. RISK-09A remains resolved. Both cumulative selections verified the 34 original cases again. RISK-01 through RISK-08 remain OPEN. RISK-08 still needs a decision on whether the two stored flags are advisory or must control behavior. No production or schema changes were applied. See the [execution boundaries](FINAL_TEST_EXECUTION_REPORT.md#interpretation-and-remaining-work).

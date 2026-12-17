@@ -1,8 +1,248 @@
 # Backend execution report
 
-**Corrected baseline PASS · Final backend acceptance PENDING.** See [R2 and R3 results](#corrected-regression-baseline). This record covers only the approved regression baseline.
+**Guarded automation PASSED · Final backend acceptance PENDING**
 
-## Historical evidence captured before execution
+The two cumulative selections each verified 120 distinct cases (33 unit and 87 integration) across 22 classes. This is 113 Java methods, including one with eight parameterized invocations. The original 34 passed alongside 86 new cases. Both excluded manual classes remain deferred. No production code changed.
+
+## Automated campaign from 18cf469
+
+Branch `main` at `18cf4694c47dea4f802c66004966f10320b1f9ed`. Last completed execution 11.21.18 at 2026-12-17 10:53:14 IST. **Next task** — Review RISK-01 and RISK-02 for separate design approval and prioritize the missing snapshot projection tests. Final acceptance PENDING.
+
+All entries below use the unchanged original test assertions. Phase N was run from `portfolio-backend` with `.\scripts\test-approved.ps1 -Phase 11.21.N` in a child Windows PowerShell process with process-only RemoteSigned policy. XML files are under `target/approved-11.21.N/{surefire,failsafe}-reports/TEST-com.souvik.portfolio_backend.<package>.<class>.xml`. All listed successful executions have exit 0 and exact compiled and XML membership. Time includes Maven compilation. Earlier failed attempts are recorded separately.
+
+| Phase | Scope | Status | Start – end IST | Seconds | Unit | IT | Passed | Failed | Errors | Skipped | Containers |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11.21.4 | Administrator management | PASSED | 2026-12-16 21:20:48.133 – 21:21:30.428 | 42.295 | 9 | 4 | 13 | 0 | 0 | 0 | 2 |
+| 11.21.5 | Portfolio CRUD APIs | PASSED | 2026-12-16 21:25:27.888 – 21:26:12.459 | 44.571 | 9 | 23 | 32 | 0 | 0 | 0 | 2 |
+| 11.21.6 | Publishing and snapshots | PASSED | 2026-12-17 10:28:44.640 – 10:30:14.826 | 90.186 | 9 | 3 | 12 | 0 | 0 | 0 | 2 |
+| 11.21.7 | Redis caching | PASSED | 2026-12-17 10:30:38.810 – 10:31:39.108 | 60.298 | 9 | 4 | 13 | 0 | 0 | 0 | 3 |
+| 11.21.8 | Contact and email integration | PASSED | 2026-12-17 10:32:05.865 – 10:33:08.538 | 62.673 | 12 | 5 | 17 | 0 | 0 | 0 | 2 |
+| 11.21.9 | HTML email templates | PASSED | 2026-12-17 10:33:38.895 – 10:34:10.385 | 31.490 | 17 | 0 | 17 | 0 | 0 | 0 | 0 |
+| 11.21.10 | Password recovery | PASSED | 2026-12-17 10:34:27.540 – 10:35:32.572 | 65.032 | 9 | 6 | 15 | 0 | 0 | 0 | 2 |
+| 11.21.11 | Media APIs | PASSED | 2026-12-17 10:35:56.215 – 10:36:57.835 | 61.620 | 9 | 5 | 14 | 0 | 0 | 0 | 2 |
+| 11.21.12 | Image and PDF validation | PASSED | 2026-12-17 10:37:22.111 – 10:37:52.465 | 30.354 | 12 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 11.21.13 | Local and cloud storage | PASSED | 2026-12-17 10:38:09.253 – 10:38:43.819 | 34.566 | 12 | 0 | 12 | 0 | 0 | 0 | 0 |
+| 11.21.14 | Validation and exception handling | PASSED | 2026-12-17 10:39:03.206 – 10:40:03.127 | 59.921 | 9 | 3 | 12 | 0 | 0 | 0 | 2 |
+| 11.21.15 | Security and authorization | PASSED | 2026-12-17 10:40:30.335 – 10:41:30.252 | 59.917 | 9 | 4 | 13 | 0 | 0 | 0 | 2 |
+| 11.21.16 | Concurrency and performance | PASSED | 2026-12-17 10:43:50.444 – 10:44:54.904 | 64.460 | 9 | 5 | 14 | 0 | 0 | 0 | 3 |
+| 11.21.17 | Integration and regression | PASSED | 2026-12-17 10:45:25.246 – 10:48:35.904 | 190.658 | 33 | 87 | 120 | 0 | 0 | 0 | 20 |
+| 11.21.18 | Final Maven build and WAR verification | PASSED | 2026-12-17 10:49:01.981 – 10:53:14.203 | 252.222 | 33 | 87 | 120 | 0 | 0 | 0 | 20 |
+
+### 11.21.4 · Administrator management
+
+Four administrator cases verified role boundaries, sorted listing, creation, normalization, hashing, invitation capture, rollback, duplicate and invalid input, access transitions, stale versions, audit and revocations. Ownership and invitation policy beyond the implemented behavior remains undecided.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 6fc47967672e testcontainers/ryuk 58876, f0bfd6dfa0a3 postgres 58879.
+
+Next at this checkpoint — 11.21.5 Portfolio CRUD APIs.
+
+### 11.21.5 · Portfolio CRUD APIs
+
+23 tests exercised 20 resource lifecycles, media metadata, audit listing and analytics aggregation. Database uniqueness, stale changes, dates, URLs and referenced entities were checked. FIX-05A and INF-02 were test-side issues.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. ec483c35b946 testcontainers/ryuk 49380, 45c179986d0e postgres 49383.
+
+Next at this checkpoint — 11.21.6 Publishing and snapshots.
+
+### 11.21.6 · Publishing and snapshots
+
+Three publishing tests verified revision progression, concurrent publication, JSONB, public sections, restricted fields, draft exclusion, isolation before republish, unpublish, audit and SQL failure rollback. Published file availability is exercised in 11.21.11.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. bf4fb29db133 testcontainers/ryuk 61486, 0fe2b9bd6743 postgres 61490.
+
+Next at this checkpoint — 11.21.7 Redis caching.
+
+### 11.21.7 · Redis caching
+
+Four tests used Redis 7.4-alpine to check key namespace, 5 s test TTL, explicit expiry, MISS, STORED, HIT, malformed and oversized entries, concurrency, rollback, retirement and PostgreSQL pointer authority. A mocked Redis connection failure exercised fallback, then the real isolated client populated the cache. Physical outage recovery is unverified.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 00c5636aafc8 testcontainers/ryuk 62935, 80b545f16a47 postgres 62939, cd57e3b7e6dd redis 62958.
+
+Next at this checkpoint — 11.21.8 Contact and email integration.
+
+### 11.21.8 · Contact and email integration
+
+Five contact and three provider tests verified persistence, limits, validation, management, commit boundaries, failed delivery, disabled delivery, HTTP request and response mapping, and timeout simulation. RISK-02, RISK-06 and RISK-07 reproduced. No architecture change.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 42f8ef961b0f testcontainers/ryuk 51226, 5cd63f967123 postgres 51229.
+
+Next at this checkpoint — 11.21.9 HTML email templates.
+
+### 11.21.9 · HTML email templates
+
+Eight indexed invocations of templateContract (one Java method) verified all templates, required values, escaping, branding, subjects, recipients and link structure. Exact invocation names are allowlisted. Real mail-client rendering is DEFERRED.
+
+Unit-only run. No disposable containers.
+
+Next at this checkpoint — 11.21.10 Password recovery.
+
+### 11.21.10 · Password recovery
+
+Six tests covered uniform public responses, status checks, digest storage, expiry, atomic single-use reset, rollback, session revocation, BCrypt byte boundaries, lockout notifications, failure after commit and synthetic quota windows. RISK-05 characterized. The daily cap was reviewed in source.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 56aa26e09d7c testcontainers/ryuk 62216, 0850527aefb4 postgres 62220.
+
+Next at this checkpoint — 11.21.11 Media APIs.
+
+### 11.21.11 · Media APIs
+
+Five media cases exercised all six purposes, metadata, stored size and hash, downloads, corruption, visibility, replacement, archive, stale purge, rollback and compensation. RISK-01, RISK-03 and RISK-04 reproduced with temporary storage only.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. f7a30eb6c78d testcontainers/ryuk 60010, c51f716f3612 postgres 60014.
+
+Next at this checkpoint — 11.21.12 Image and PDF validation.
+
+### 11.21.12 · Image and PDF validation
+
+Three validation methods plus existing regressions covered generated JPEG and PNG decoding and cleaning, pixel and byte limits, names, format mismatches, empty inputs, PDF parsing, encryption, blank forms and 50 versus 51 pages. Client MIME enforcement is a product decision. The current validator derives MIME.
+
+Unit-only run. No disposable containers.
+
+Next at this checkpoint — 11.21.13 Local and cloud storage.
+
+### 11.21.13 · Local and cloud storage
+
+Three tests verified temporary local lifecycle, confinement, simultaneous exclusive writes, and the object adapter's bucket, methods, request paths, headers, retrieval and deletion. A mocked RestClient builder routed all requests to an in-memory server, including timeout and 401/404/500 simulations. No production injection change or live service was required.
+
+Unit-only run. No disposable containers.
+
+Next at this checkpoint — 11.21.14 Validation and exception handling.
+
+### 11.21.14 · Validation and exception handling
+
+Three validation tests checked malformed, missing and invalid requests, pagination, required fields, 400/401/403/404/405/409/415, sanitized error bodies and direct framework handler 413/500 responses. 429 is covered by ContactIT. No 204 endpoint was identified. Unexpected unhandled exceptions outside the advice remain unverified in a packaged server.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. c4fbfe125442 testcontainers/ryuk 50065, 10c08a8d3af5 postgres 50068.
+
+Next at this checkpoint — 11.21.15 Security and authorization.
+
+### 11.21.15 · Security and authorization
+
+Four cases exercised the real security filter chain, roles, disabled account, CORS, stateless responses, DTO minimization, header and notification log safeguards. Actuator routes were evaluated at the filter only. Production Swagger flags were read statically. Ownership and documentation access policy decisions remain open.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 67844dcde377 testcontainers/ryuk 50552, 8d861cabb547 postgres 50556.
+
+Next at this checkpoint — 11.21.16 Concurrency and performance.
+
+### 11.21.16 · Concurrency and performance
+
+Five tests used two bounded writers for administrator, portfolio, media, publication, quota, refresh and reset races, plus 64 local timing samples. See the execution report for latency and statements. FIX-16A corrected only the manifest. No load targets were assumed.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 15360668f437 testcontainers/ryuk 62714, f2cd96a141ea postgres 62717, 862531bea32b redis 57100.
+
+Next at this checkpoint — 11.21.17 Integration and regression.
+
+### 11.21.17 · Integration and regression
+
+Seven journeys passed, covering login, refresh and logout, invitation and recovery, publishing with cache, contact and reply, profile photo access, current resume replacement, and multi-session password reset. The full regression ran 120 cases across 22 classes including the original 34, with both manual classes excluded.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 602f284935a4 testcontainers/ryuk 55851, 17640bbd451c postgres 56111, ebfaa1b44b19 postgres 55353, c764b4c845d3 postgres 55370, a1d743f4c967 redis 55385, aaa8e27e9566 postgres 51410, a23784901f97 postgres 54523, 851cf5e04376 postgres 58341, d0df1b19462b postgres 60091, 7f6cbfb6fd72 postgres 60212, 9cbf8cd95289 postgres 60242, 81b4183c0db0 postgres 60261, f8d520632ddd postgres 60280, f3cdff582129 redis 49236, 33529c287f2a postgres 49246, 9cf77e97717b redis 49259, dc298f2d04b8 postgres 49264, a4565e43feba postgres 49691, 743b9f6998af postgres 51959, 00d7484a8b19 postgres 51973.
+
+Next at this checkpoint — 11.21.18 Final Maven build and WAR verification.
+
+### 11.21.18 · Final Maven build and WAR verification
+
+No new cases. The clean instrumented build passed 120 cases across 22 classes. Surefire passed 33 and Failsafe passed 87. Both matched the 11.21.17 selection. WAR inspection PASSED. JaCoCo measured 89.08% lines and 64.03% branches. Branch, service and combined publishing and Redis targets remain below the advisory levels. Packaged startup is DEFERRED. GitHub-hosted verification remains UNVERIFIED.
+
+The observer verified a dynamic 127.0.0.1 binding and teardown for each container below. Entries give the ID, image and host port in order. 48225890ce64 testcontainers/ryuk 57641, ed7c849fbd2a postgres 56594, d4e15b8c0c2b postgres 60097, 903b55fbb8b5 postgres 51484, 83bb86aa0aa5 redis 51498, c24477e8623c postgres 59682, 50e472d2ed7a postgres 59696, 86afd49abe8e postgres 59711, 27e1144569e8 postgres 59912, c2eee856a5ec postgres 60026, 4c10cbe35254 postgres 49906, 76a43495010a postgres 49920, df4578c36552 postgres 56786, 518f737e620d redis 56799, d20575a2fe56 postgres 56805, 477ea05d86bd redis 56819, 15042a0769b9 postgres 56824, 4cd7dba70e9a postgres 56841, 8e1af7062867 postgres 63041, d5d530001d48 postgres 63055.
+
+Next at this checkpoint — Review RISK-01 and RISK-02 for separate design approval and prioritize the missing snapshot projection tests.
+
+## Cumulative regression evidence
+
+Both 11.21.17 and 11.21.18 compiled and executed the same selections. The [test matrix](TEST_CASE_MATRIX.md) lists the individual methods. Totals include the following original regressions once per run.
+
+| Original area | Passed | Observed behavior |
+|---|---:|---|
+| Unit baseline | 9 | Token generation and digest, BCrypt byte limit, email rendering and escaping, media validation and public references |
+| Flyway | 3 | Fresh schema, V17 upgrade with seed data intact and transactional rollback of a failing migration |
+| PostgreSQL | 6 | Repository lifecycle and auditing, relationships, composite keys, JSONB, optimistic version conflicts, advisory locking and rollback |
+| JWT | 7 | Required claims, invalid signatures, timestamps, expiry, account and session checks, including AUTH-DEF-001 |
+| HTTP authentication | 9 | Login, current role, lockout, token rotation, concurrent reuse, password change, logout and rejection of invalid tokens through the filter |
+
+The additional 86 cases comprise 17 unit and 69 integration cases. Summing the phase rows would count repeated regressions. See [coverage by package and class](CODE_COVERAGE_REPORT.md) and the [defect register](DEFECT_REGISTER.md#automated-campaign-from-18cf469) for corrective work. The 11.21.5 compile error and 11.21.16 launcher rejection were corrected before accepting those phases. The passing results above are from the successful guarded attempts only.
+
+## Local timing observations from 11.21.16
+
+Eight samples per scenario with no warmup. Values are milliseconds. p50 and p95 use nearest rank, so p95 is the maximum here. Each timed miss includes eviction and a cache existence check. Each hit checks the key first. Hibernate prepared statement counts are totals for all eight samples. The pool contained ten connections with zero active at post-call sampling. Peak usage and lock wait time were not measured. All scenarios recorded zero unexpected errors. These small local samples provide no production capacity estimate.
+
+| Scenario | Mean | Minimum | Maximum | p50 | p95 | Statements |
+|---|---:|---:|---:|---:|---:|---:|
+| miss | 117.197 | 15.534 | 804.723 | 19.486 | 804.723 | 16 |
+| hit | 11.210 | 8.010 | 17.814 | 10.641 | 17.814 | 8 |
+| pagination | 25.617 | 17.335 | 57.085 | 19.650 | 57.085 | 24 |
+| publication | 64.032 | 54.213 | 77.519 | 59.532 | 77.519 | 232 |
+| image | 8.395 | 2.287 | 45.617 | 3.096 | 45.617 | 0 |
+| fallback | 14.730 | 8.987 | 29.884 | 11.938 | 29.884 | 16 |
+| rollback | 5.197 | 4.190 | 6.131 | 5.303 | 6.131 | 8 |
+| provider10ms | 15.817 | 15.158 | 17.343 | 15.505 | 17.343 | 0 |
+
+## Verification method
+
+- Windows 11, Windows PowerShell 5.1, Oracle JDK 17.0.11, Maven Wrapper 3.3.4 and Maven 3.10.2. The resolved stack included Spring Boot 4.2.0, Spring Security 7.2.0, Hibernate 7.4.15.Final, Flyway 12.11.0, PostgreSQL JDBC 42.7.14, Lettuce 7.8.0.RELEASE, JUnit 6.1.3, Mockito 5.24.0, AssertJ 3.27.7, PDFBox 3.0.8, Surefire and Failsafe 3.6.1 and Testcontainers 2.0.5.
+- Docker client and engine 29.10.2 used the desktop-linux context. The event observer checked each start against HostConfig and NetworkSettings for explicit 127.0.0.1, no fixed port request, no publish-all and dynamic positive port assignment. Redis used 7.4-alpine, PostgreSQL 18.7 and Ryuk 0.14.0. The final two runs each comprised 16 PostgreSQL, three Redis and one Ryuk. The event stream and inventory comparisons corroborated teardown. See INF-01 through INF-03 and FIX-16A for earlier independent rechecks.
+- Original development containers were portfolio-postgres and portfolio-redis running and redis-server exited. The four networks and three volumes persisted unchanged. No real email, cloud, development or production connections were observed. No external probing was done.
+- Approved phase profiles retain an explicit test compiler list, nested ServiceLoader guard check, separate unit and integration selections, UTC integration JVM and phase-specific clean output. New test contexts use only application-test.yaml with synthetic secrets, unique disposable databases, Flyway clean protection, schema validation, temporary media, mocked email, and isolated Redis only in the cache, timing and journey fixtures.
+- Maven emitted HTTP 401 for prefix metadata from flyway-community-db-support and MavenFeed. Both repository IDs were located in the cached flyway-parent-12.11.0.pom. Required artifacts resolved for both cumulative runs. No repository policy or credentials changed. Negative migration, constraint, cache and mail logs are expected in the corresponding tests.
+- The nondeployment workflow at `.github/workflows/backend-verify.yml` uses a Linux runner, Java 17, Maven caching keyed on the backend POM, read-only contents permission, ephemeral Docker inspection, guarded 11.21.18, WAR checks and sanitized test summaries plus JaCoCo reports. SnakeYAML parsed its job and both embedded Python scripts compiled locally. The Linux launcher path and GitHub-hosted run remain UNVERIFIED.
+
+## WAR and provenance
+
+Built on Java 17 at `18cf4694c47dea4f802c66004966f10320b1f9ed` with the unstaged test and build changes below. The artifact is `portfolio-backend/target/approved-11.21.18/portfolio-backend.war`.
+
+- Size 81763511 bytes. SHA-256 `888f5b5ebc674049d5660dbc63a4ebc5737a88d0ba3e5d4e98eae83e37ad4b19`.
+- All 583 ZIP entries passed CRC. The manifest declares Spring Boot 4.2.0, WarLauncher and PortfolioBackendApplication. All 273 application classes are Java 17 bytecode (major 61).
+- WEB-INF/lib contained 128 libraries including Boot, Security, MVC, JPA, Flyway, Hibernate, PostgreSQL, Redis, Lettuce and PDFBox. WEB-INF/lib-provided contains Tomcat embed core and WebSocket 11.0.27. Tomcat EL is in WEB-INF/lib.
+- All 29 main resources matched source bytes, including 18 SQL migrations and eight email templates. No test class, test-only profile, test dependency, named fixture, obvious credential file or secret-pattern match was found by archive inspection. This scan cannot rule out every possible secret.
+- The only new build plugin is JaCoCo 0.8.13 in the final phase. No production dependency change. See [measured coverage](CODE_COVERAGE_REPORT.md).
+
+## Review inventory
+
+`git diff --stat` reported 9 tracked files changed, 1356 insertions and 169 deletions. `git diff --check` passed with exit 0. The index was empty of changes. The 18 untracked files (15 test classes, two support classes and one workflow) are listed separately below and excluded from those Git line counts. Additional checks covered untracked file scope, whitespace, local document paths and common credential patterns. The WAR, JaCoCo output and test reports remain in ignored build directories.
+
+Tracked edits comprise all six documents under `docs/testing/`, `portfolio-backend/pom.xml`, `portfolio-backend/scripts/test-approved.ps1` and the existing `support/IsolatedTestEnvironment.java`. New files include `.github/workflows/backend-verify.yml`, `support/BackendFixture.java`, `support/RedisTestEnvironment.java` and the following cases. Java paths are relative to `portfolio-backend/src/test/java/com/souvik/portfolio_backend/`. All remain available for review. No staging, commit, push, application deployment or frontend changes.
+
+| Phase | New classes |
+|---|---|
+| 11.21.4 | `integration/AdministratorManagementIT.java` |
+| 11.21.5 | `integration/ContentApiIT.java` |
+| 11.21.6 | `integration/PublishingIT.java` |
+| 11.21.7 | `integration/PublicSnapshotCacheIT.java` |
+| 11.21.8 | `integration/ContactIT.java`, `service/EmailProviderUnitTest.java` |
+| 11.21.9 | `service/EmailTemplateContractUnitTest.java` |
+| 11.21.10 | `integration/PasswordRecoveryIT.java` |
+| 11.21.11 | `integration/MediaApiIT.java` |
+| 11.21.12 | `service/MediaDocumentUnitTest.java` |
+| 11.21.13 | `service/MediaStorageUnitTest.java` |
+| 11.21.14 | `integration/ApiExceptionHandlingIT.java` |
+| 11.21.15 | `integration/SecurityBoundaryIT.java` |
+| 11.21.16 | `integration/BackendConcurrencyIT.java` |
+| 11.21.17 | `integration/PortfolioJourneyIT.java` |
+
+## Interpretation and remaining work
+
+PASSED applies to the registered automated assertions in each row. Some tests deliberately reproduce open risks. Passing those assertions confirms the observed behavior, including duplicate provider acceptance and unavailable media. A green suite cannot settle the corresponding product decisions.
+
+| Area | Evidence boundary or next action |
+|---|---|
+| Administrator and content APIs | List, read, create, update, status and deletion were exercised where shown in the matrix. Authorization and malformed inputs were sampled across routes. Exhaustive role-by-object combinations and all boundary permutations remain UNVERIFIED. Clarify ownership and invitation policy. |
+| Snapshots and Redis | A real cache served payloads and PostgreSQL retained authority over the pointer. Outage simulation used an injected connection exception. Physical Redis restart and prolonged network loss remain UNVERIFIED. |
+| Contact and recovery | Transport was fake. Synchronous execution of the notification callback made commit timing observable. Real executor pressure, restart loss and the global daily quota boundary remain UNVERIFIED. Resolve reply status, delivery durability and lockout semantics. |
+| Storage | Only temporary files and fake cloud HTTP responses were used. No live provider credentials were loaded. The compensation test induced cleanup failure with a nonempty temporary directory. Process-crash reconciliation and client-declared MIME policy remain open. |
+| Security | Authenticated HTTP tests used synthetic identities, the real filter chain and database state. The 413/500 tests called framework advice directly. Runtime Actuator exposure, full-server error handling, exhaustive logging and Swagger access policy need review. |
+| Performance | Two-worker races and small fixed samples only. Lock wait time, peak pool pressure, growth over large datasets and production throughput remain UNVERIFIED. |
+| Manual verification | PortfolioBackendApplicationTests and EmailProviderSmokeTests are DEFERRED, excluded from automated compilation and execution. Preserve STS single-class or POM manual-tests workflow. Real mail-client rendering is DEFERRED. |
+| Build | Packaged startup is DEFERRED. The test-only database, cache, provider and loopback safeguards are absent by design in the WAR. The guarded launcher has no isolated packaged startup mode. No deployed instance or live endpoint was used. |
+
+The next decision is whether to prioritize RISK-01 and RISK-02 and authorize design work for durable deletion and reply dispatch. Keep schema, application policy, production and infrastructure changes subject to separate review.
+
+---
+
+## Historical recovery evidence at ee727f0
+
+The following sections describe the earlier campaign only. Its infrastructure hold was resolved. The current status appears above.
+
+Captured before the original recovery run.
 
 The [case matrix](TEST_CASE_MATRIX.md) maps each range below to every method. The XML had no suite timestamp attribute. Times are file modification times in IST (UTC+05:30). All suites used Java 17.0.11. No historical launcher exit codes or wall times were inferred. Suite seconds are summed XML durations and exclude build overhead.
 
@@ -134,6 +374,6 @@ The monitor compared each container's requested HostConfig port bindings against
 
 The three development container IDs, states and ports were unchanged after each run. The original four networks and three volumes matched the preflight inventory. No test volumes, containers or observed JUnit temporary directories remained. Both phases used the isolated test profile for Spring contexts. No live application provider or development database use was observed.
 
-## Acceptance and follow-up
+## Historical acceptance and follow-up
 
-RISK-09A is resolved on this working tree. [RISK-01 through RISK-08 and RISK-09B](DEFECT_REGISTER.md) remain open. [Coverage](CODE_COVERAGE_REPORT.md) remains UNMEASURED. Full-context and email smoke verification remain deferred. Await authorization for the next phase and guard extensions. 11.21.4 has not started. Final backend acceptance remains PENDING.
+The original working tree passed R2 and R3. Subsequent work is recorded above.
